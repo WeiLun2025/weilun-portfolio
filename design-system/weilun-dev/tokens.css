@@ -161,4 +161,6 @@
   --exam-preview-option-size: 11px;
   --exam-preview-progress-cell: 16px;
   --exam-preview-progress-size: 9px;
+  --exam-preview-typing-duration: 1.4s;
+  --exam-preview-typing-delay: 1.2s;
 }

@@ -196,6 +196,8 @@ default 字 `accent`；hover 字 `accent-hover` + 底線；focus-visible focus r
 
 - **全站只有一個主視覺動畫**：作答介面示意的倒數計時與填空打字。不加進場、捲動觸發、parallax 或 hover 位移。
 - 狀態變化只用 §7 的 150ms 顏色過渡。
+- 倒數：每秒減 1，到 00:00 停住（不像原型那樣重新開始）。
+- 填空打字：延遲 `--exam-preview-typing-delay`（1.2s）後，在 `--exam-preview-typing-duration`（1.4s）內逐字展開，`steps()` 的步數等於答案字數。
 - `prefers-reduced-motion: reduce`：關閉所有 animation / transition、`scroll-behavior: auto`；作答介面示意停止倒數、直接顯示填好的答案。
 
 ## 9. 禁止事項

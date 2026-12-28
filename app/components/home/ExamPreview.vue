@@ -4,7 +4,9 @@ import type { ExamPreview } from '~/types/portfolio'
 const props = defineProps<{ preview: ExamPreview }>()
 
 const progress = computed(() => buildAnswerProgress(props.preview.totalQuestions, props.preview.questions))
-const clock = computed(() => formatClock(props.preview.durationSeconds))
+// 全站唯一的動畫：倒數計時與下方的填空打字（設計系統 §8）
+// 只取掛載時的 durationSeconds；之後 prop 變動不會重設倒數
+const { formatted: clock } = useCountdown(props.preview.durationSeconds)
 
 /**
  * 文章示意線的寬度（%），每個陣列是一個段落。純裝飾，不是內容資料。
@@ -75,7 +77,8 @@ const skeletonParagraphs = [
               <span class="relative inline-block h-4 w-(--exam-preview-blank-width) border-b-(length:--exam-preview-blank-border) border-accent align-text-bottom">
                 <span
                   v-if="isAnswered(question)"
-                  class="absolute bottom-px left-0.5 text-(length:--exam-preview-answer-size) whitespace-nowrap text-accent"
+                  class="exam-preview-typing absolute bottom-px left-0.5 overflow-hidden text-(length:--exam-preview-answer-size) whitespace-nowrap text-accent"
+                  :style="{ '--exam-preview-typing-steps': question.answer?.length }"
                 >{{ question.answer }}</span>
               </span>
               {{ question.after }}
@@ -111,6 +114,19 @@ const skeletonParagraphs = [
 </template>
 
 <style scoped>
+/* 填空打字：寬度從 0 逐字展開；減少動態效果時全域規則會關閉動畫，直接顯示答案 */
+.exam-preview-typing {
+  /* 寬度要明確（不能是 auto）才能從 0 動畫展開；扣掉左側的 0.5 間距 */
+  width: calc(100% - var(--spacing) * 0.5);
+  animation: exam-preview-typing var(--exam-preview-typing-duration) steps(var(--exam-preview-typing-steps)) var(--exam-preview-typing-delay) both;
+}
+
+@keyframes exam-preview-typing {
+  from {
+    width: 0;
+  }
+}
+
 .thin-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line) transparent;

@@ -4,10 +4,18 @@
 
 **Blocked by:** 04 作答介面示意（靜態畫面與進度）
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] useCountdown：輸入起始秒數，輸出剩餘秒數與 mm:ss 字串（重用 04 的 formatClock）；到 0 停止；卸載時清除計時器；減少動態效果時不啟動
-- [ ] useCountdown 測試（fake timers）：每秒遞減、格式正確、倒數到 0 後停止、卸載後不再遞減、減少動態效果時不倒數
-- [ ] 打字效果以 CSS 動畫實作，減少動態效果時直接顯示答案
-- [ ] 計時器使用 tabular-nums，且不放 aria-live（不被每秒朗讀）
-- [ ] lint、typecheck、test 通過，跑過 /code-review
+- [x] useCountdown：輸入起始秒數，輸出剩餘秒數與 mm:ss 字串（重用 04 的 formatClock）；到 0 停止；卸載時清除計時器；減少動態效果時不啟動
+- [x] useCountdown 測試（fake timers）：每秒遞減、格式正確、倒數到 0 後停止、卸載後不再遞減、減少動態效果時不倒數
+- [x] 打字效果以 CSS 動畫實作，減少動態效果時直接顯示答案
+- [x] 計時器使用 tabular-nums，且不放 aria-live（不被每秒朗讀）
+- [x] lint、typecheck、test 通過，跑過 /code-review
+
+## Comments
+
+- 倒數到 0 就停住，不照原型歸零後回到 59:59 重來（spec 要求停在 00:00）。
+- 打字時間（1.4s）與延遲（1.2s）放進 `--exam-preview-typing-*` token，並寫進設計系統 §8。
+- 打字效果套用在所有已作答的填空題；目前只有第 1 題是填空，畫面與需求相同。之後若新增已作答的填空題，也會一起打字。
+- 減少動態效果時由 JS 決定不倒數、由全域 CSS 關閉打字動畫，兩者都對應設計系統 §8。
+- code review：規範與需求兩邊都沒有違規；依建議統一 `exam-preview-typing` 命名，並註明倒數只取初始秒數。
