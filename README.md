@@ -10,7 +10,7 @@ Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS v4 · Vitest · 部署於 Vercel�
 
 ## 開發
 
-需要 Node.js 22.21 以上（或 24）。
+需要 Node.js 24（見 `.nvmrc`；`engines` 也接受 22.21 以上）。
 
 ```bash
 npm install

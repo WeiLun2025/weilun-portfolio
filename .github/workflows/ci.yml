@@ -16,7 +16,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       # postinstall 會執行 nuxt prepare，產生 .nuxt 型別與 ESLint 設定
