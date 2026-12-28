@@ -16,12 +16,15 @@ export interface Profile {
   /** 關於我區塊的自述，每個元素是一段 */
   about: string[]
   stats: Stat[]
-  ctaLabels: { works: string; github: string }
+  /** 按鈕文字：頁首的看作品、GitHub，聯絡區的複製 Email、寄信 */
+  ctaLabels: { works: string; github: string; copyEmail: string; mail: string }
   links: { github: HttpsUrl }
   contact: {
     /** 求職地區與遠端意願 */
     seeking: string
     email: string
+    /** 複製 Email 的結果提示，會被螢幕閱讀器讀出 */
+    copyMessages: { copied: string; failed: string }
   }
 }
 

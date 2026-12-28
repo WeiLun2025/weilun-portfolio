@@ -14,10 +14,14 @@ export const profile: Profile = {
     { value: 108, label: '重構的 Vue 元件' },
     { value: 33, label: '還原重建的 API' },
   ],
-  ctaLabels: { works: '看作品', github: 'GitHub' },
+  ctaLabels: { works: '看作品', github: 'GitHub', copyEmail: '複製 Email', mail: '寄信' },
   links: { github: 'https://github.com/WeiLun2025' },
   contact: {
     seeking: '正在尋找台北、新北的前端工程師職缺，也可以遠端工作。歡迎來信聊聊。',
     email: 'owen051202@gmail.com',
+    copyMessages: {
+      copied: '已複製 Email',
+      failed: '無法自動複製，請手動選取上方的 Email',
+    },
   },
 }

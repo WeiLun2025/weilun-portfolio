@@ -140,7 +140,13 @@
 | active | 底 `accent-active` | 底 `panel`、邊框 `accent` |
 | focus-visible | focus ring | focus ring |
 | disabled | 底 `line`、字 `disabled`、無邊框 | 字 `disabled`、邊框 `line` |
-| 完成回饋 | 「複製 Email」成功後文字改為「已複製」約 2 秒，並用 `aria-live="polite"` 宣告；不加動畫 | — |
+| 完成回饋 | 「複製 Email」按鈕文字不變；結果（「已複製 Email」或失敗說明）顯示在按鈕下方的 `aria-live="polite"` 區域，字 `accent`、`text-meta`；不加動畫 | — |
+
+連結按鈕（`<a>`）與一般按鈕（`<button>`）共用同一組樣式，寫在 `buttonClass()`。
+
+### 聯絡區（`--contact-*`）
+
+置中排列；區塊頂部疊 `--contact-glow` 光暈。Email 用 Chakra Petch 600、`--contact-email-size`（18 → 26px）、`break-all`，360px 寬不溢出。
 
 ### 卡片（`--card-*`）
 

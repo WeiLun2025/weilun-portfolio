@@ -158,6 +158,8 @@
   --timeline-node-border: 2px;
   --timeline-node-current: #5fe0e4;
   --timeline-node-current-ring: 0 0 0 5px rgba(95, 224, 228, 0.14);
+  --contact-glow: radial-gradient(ellipse at 50% 0, rgba(95, 224, 228, 0.1), transparent 60%);
+  --contact-email-size: clamp(1.125rem, 3vw, 1.625rem);
   --callout-bg: #0c1828;
   --callout-border: #5fe0e4;
   --callout-border-width: 3px;

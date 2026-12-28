@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import type { NavSection } from '~/types/portfolio'
 import { examPreview } from '~/data/exam-preview'
 import { certifications } from '~/data/certifications'
 import { experienceCopy, experiences } from '~/data/experience'
 import { profile } from '~/data/profile'
 import { skillGroups, skillsCopy } from '~/data/skills'
-import { aboutSection, experienceSection, heroSectionId, mainContentId, navSections, siteMeta, skillsSection, worksSection, worksSectionId } from '~/data/site'
+import { aboutSection, contactSection, experienceSection, heroSectionId, mainContentId, navSections, siteMeta, skillsSection, worksSection, worksSectionId } from '~/data/site'
 import { works, worksCopy } from '~/data/works'
-
-/** 下面模板裡已經直接寫出來的區塊 */
-const builtSections: readonly NavSection[] = [worksSection, skillsSection, experienceSection, aboutSection]
-const placeholderSections = navSections.filter(section => !builtSections.includes(section))
 </script>
 
 <template>
@@ -74,12 +69,15 @@ const placeholderSections = navSections.filter(section => !builtSections.include
           class="mt-7"
         />
       </UiPageSection>
-      <!-- 還沒實作的區塊先放空的外框，讓導覽連結有地方跳；之後的 ticket 逐一改成上面的寫法 -->
       <UiPageSection
-        v-for="section in placeholderSections"
-        :key="section.id"
-        :section="section"
-      />
+        :section="contactSection"
+        class="bg-(image:--contact-glow) text-center"
+      >
+        <HomeContactContent
+          :profile="profile"
+          :new-tab-hint="siteMeta.newTabHint"
+        />
+      </UiPageSection>
     </main>
     <UiSiteFooter :copyright="siteMeta.copyright" />
   </div>
