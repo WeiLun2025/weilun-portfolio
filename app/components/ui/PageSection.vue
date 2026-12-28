@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import type { NavSection } from '~/types/portfolio'
 
-const props = defineProps<{ section: NavSection }>()
+const props = defineProps<{
+  section: NavSection
+  /** 標題下的區塊說明 */
+  lead?: string
+}>()
 const headingId = computed(() => `${props.section.id}-title`)
 </script>
 
@@ -18,6 +22,12 @@ const headingId = computed(() => `${props.section.id}-title`)
       >
         {{ section.title }}
       </h2>
+      <p
+        v-if="lead"
+        class="mb-(--spacing-lead-gap) max-w-measure text-muted"
+      >
+        {{ lead }}
+      </p>
       <slot />
     </div>
   </section>

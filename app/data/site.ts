@@ -9,9 +9,11 @@ export const mainContentId = 'main'
 /** 精選作品的錨點 id；頁首「看作品」按鈕跳到這裡 */
 export const worksSectionId = 'work'
 
+export const worksSection: NavSection = { id: worksSectionId, navLabel: '作品', title: '精選作品' }
+
 /** 依頁面由上到下的順序排列；導覽列與各區塊都從這裡取 id 與標題 */
 export const navSections: readonly NavSection[] = [
-  { id: worksSectionId, navLabel: '作品', title: '精選作品' },
+  worksSection,
   { id: 'skills', navLabel: '技術', title: '技術能力' },
   { id: 'path', navLabel: '經歷', title: '經歷' },
   { id: 'about', navLabel: '關於我', title: '關於我' },

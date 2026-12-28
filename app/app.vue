@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { examPreview } from '~/data/exam-preview'
 import { profile } from '~/data/profile'
-import { heroSectionId, mainContentId, navSections, siteMeta, worksSectionId } from '~/data/site'
+import { heroSectionId, mainContentId, navSections, siteMeta, worksSection, worksSectionId } from '~/data/site'
+import { works, worksCopy } from '~/data/works'
+
+const placeholderSections = navSections.filter(section => section !== worksSection)
 </script>
 
 <template>
@@ -30,7 +33,18 @@ import { heroSectionId, mainContentId, navSections, siteMeta, worksSectionId } f
         :new-tab-hint="siteMeta.newTabHint"
       />
       <UiPageSection
-        v-for="section in navSections"
+        :section="worksSection"
+        :lead="worksCopy.lead"
+      >
+        <WorkList
+          :works="works"
+          :copy="worksCopy"
+          :new-tab-hint="siteMeta.newTabHint"
+        />
+      </UiPageSection>
+      <!-- 還沒實作的區塊先放空的外框，讓導覽連結有地方跳；之後的 ticket 逐一改成上面的寫法 -->
+      <UiPageSection
+        v-for="section in placeholderSections"
         :key="section.id"
         :section="section"
       />

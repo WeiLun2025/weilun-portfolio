@@ -1,8 +1,8 @@
 /** 對外連結一律使用 https */
 export type HttpsUrl = `https://${string}`
 
-/** 頁首的一個統計數字，例如「108 重構的 Vue 元件」 */
-export interface ProfileStat {
+/** 一個統計數字與說明，例如「108 重構的 Vue 元件」、「24 頁面」 */
+export interface Stat {
   value: number
   label: string
 }
@@ -13,7 +13,7 @@ export interface Profile {
   /** 職稱徽章，例如「前端工程師 · Vue 3 / Nuxt 4」 */
   role: string
   intro: string
-  stats: ProfileStat[]
+  stats: Stat[]
   ctaLabels: { works: string; github: string }
   links: { github: HttpsUrl }
   contact: {
@@ -21,6 +21,55 @@ export interface Profile {
     seeking: string
     email: string
   }
+}
+
+/** 作品類型，文字與原型的 meta 一致 */
+export type WorkCategory = '工作專案' | '接案作品' | '個人練習' | '產業新尖兵課程'
+
+/** 作品的一個重點：粗體標題 + 說明 */
+export interface WorkHighlight {
+  title: string
+  detail: string
+}
+
+interface WorkBase {
+  title: string
+  category: WorkCategory
+  /** 例如「2026/8 – 進行中」；個人練習可以沒有 */
+  period?: string
+  summary: string
+  tags: string[]
+}
+
+/**
+ * 大卡作品：左欄介紹、右欄重點清單。
+ * featured 是代表作（恰好一個），用醒目的精選卡呈現。
+ */
+export interface FullWork extends WorkBase {
+  tier: 'featured' | 'standard'
+  /** 例如「獨立開發前後台」 */
+  role?: string
+  highlights: WorkHighlight[]
+  metrics?: Stat[]
+  /** 已上線作品的網址 */
+  liveUrl?: HttpsUrl
+}
+
+/** 次要作品：小卡並排，只有介紹與標籤 */
+export interface CompactWork extends WorkBase {
+  tier: 'compact'
+}
+
+export type Work = FullWork | CompactWork
+
+/** 精選作品區塊中，不屬於單一作品的文字 */
+export interface WorksCopy {
+  /** 區塊標題下的說明 */
+  lead: string
+  /** 有上線網址的作品，meta 會加上這個狀態文字 */
+  liveStatus: string
+  /** 上線連結的文字，後面接網址 */
+  liveLinkLabel: string
 }
 
 interface ExamPreviewQuestionBase {

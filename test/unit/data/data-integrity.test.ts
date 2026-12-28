@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { examPreview } from '~/data/exam-preview'
 import { profile } from '~/data/profile'
+import { works } from '~/data/works'
 import { dataStrings } from '../../support/data-modules'
 
 describe('資料完整性（所有資料模組）', () => {
@@ -30,6 +31,29 @@ describe('作答介面示意', () => {
         expect(question.options, `第 ${question.number} 題`).toContain(question.answer)
       }
     }
+  })
+})
+
+describe('作品', () => {
+  it('恰好一個精選作品（代表作）', () => {
+    expect(works.filter(work => work.tier === 'featured')).toHaveLength(1)
+  })
+
+  it('每個作品至少有一個技術標籤', () => {
+    const untagged = works.filter(work => work.tags.length === 0).map(work => work.title)
+    expect(untagged).toEqual([])
+  })
+
+  it('大卡作品都列出重點', () => {
+    const missing = works
+      .filter(work => work.tier !== 'compact' && work.highlights.length === 0)
+      .map(work => work.title)
+    expect(missing).toEqual([])
+  })
+
+  it('作品名稱不重複', () => {
+    const titles = works.map(work => work.title)
+    expect(new Set(titles).size).toBe(titles.length)
   })
 })
 

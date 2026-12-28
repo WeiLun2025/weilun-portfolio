@@ -152,7 +152,10 @@
 | focus-visible（可點擊時） | focus ring 畫在卡片外框 |
 | disabled | 不適用 |
 
-清單符號：7px 菱形框（1.5px `accent` 邊框旋轉 45°）。
+清單符號：7px 菱形框（1.5px `accent` 邊框旋轉 45°；`--card-bullet-size`、`--card-bullet-border`）。精選卡漸層是 `--card-featured-glow`。
+
+- 作品成果數字：Chakra Petch 700、`--card-metric-size`（26px）、`accent`、tabular-nums。
+- 已上線連結：`live` 綠點（`--card-live-dot-size` 8px + `--card-live-dot-ring`）＋「前往網站」文字與網址，點擊區至少 `--layout-tap-min`；meta 同時寫出「已上線」，不只靠綠點表達。
 
 ### 導覽連結（`--nav-link-*`）
 

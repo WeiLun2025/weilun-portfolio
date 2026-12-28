@@ -145,18 +145,24 @@ Status: ready-for-agent
 ```ts
 type WorkCategory = '工作專案' | '接案作品' | '個人練習' | '產業新尖兵課程'  // 與原型 meta 文字一致
 
-interface Work {
+// 實作時改為判別聯合：原型有三種呈現（代表作精選卡、其他大卡、小卡），
+// 小卡沒有重點清單、角色、成果數字與上線連結；個人練習可以沒有期間
+interface WorkBase {
   title: string
   category: WorkCategory
-  period: string          // 例如 "2026/8 – 進行中"
-  role?: string           // 例如 "獨立開發前後台"
-  featured: boolean       // 精選大卡或小卡
+  period?: string         // 例如 "2026/8 – 進行中"
   summary: string
   tags: string[]
+}
+interface FullWork extends WorkBase {
+  tier: 'featured' | 'standard'   // featured 恰好一個
+  role?: string           // 例如 "獨立開發前後台"
   highlights: { title: string; detail: string }[]
-  metrics?: { value: string; label: string }[]
+  metrics?: { value: number; label: string }[]
   liveUrl?: `https://${string}`
 }
+interface CompactWork extends WorkBase { tier: 'compact' }
+type Work = FullWork | CompactWork
 
 // 實作時改為判別聯合：填空題的題目分成空格前後兩段，選擇題才有選項
 type ExamPreviewQuestion =
