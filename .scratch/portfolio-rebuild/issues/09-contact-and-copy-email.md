@@ -10,5 +10,5 @@
 - [ ] useCopyToClipboard 測試：成功、被拒絕、剪貼簿 API 不存在三種情況
 - [ ] 提示文字放在 aria-live="polite" 區域
 - [ ] 寄信使用 mailto 連結；Email 與文案來自 profile 資料模組
-- [ ] CLAUDE.md 對外連結清單加入新 Email
+- [x] CLAUDE.md 對外連結清單加入新 Email（已於 03 完成）
 - [ ] lint、typecheck、test 通過，跑過 /code-review

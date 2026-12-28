@@ -1,13 +1,71 @@
 <script setup lang="ts">
-defineProps<{ id: string }>()
+import type { Profile } from '~/types/portfolio'
+
+defineProps<{
+  id: string
+  profile: Profile
+  /** 「看作品」按鈕跳到的區塊 id */
+  worksId: string
+  newTabHint: string
+}>()
 </script>
 
 <template>
-  <!-- 頁首：自我介紹與作答介面示意於 ticket 03、04 加入 -->
   <section
     :id="id"
+    aria-labelledby="hero-title"
     class="hero relative py-(--spacing-section-sm) md:py-(--spacing-section)"
-  />
+  >
+    <div class="relative mx-auto grid max-w-page items-center gap-(--spacing-column-gap) px-(--spacing-gutter) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div>
+        <p class="mb-5 inline-block rounded-sm border border-accent-strong bg-accent-glow px-3 py-1 text-ui text-accent">
+          {{ profile.role }}
+        </p>
+        <h1
+          id="hero-title"
+          class="text-h1"
+        >
+          {{ profile.name.zh }}
+        </h1>
+        <p
+          lang="en"
+          class="mt-2.5 mb-5 font-heading text-lead text-muted"
+        >
+          {{ profile.name.en }}
+        </p>
+        <p class="mb-7 max-w-measure text-lead">
+          {{ profile.intro }}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <UiButtonLink :href="`#${worksId}`">
+            {{ profile.ctaLabels.works }}
+          </UiButtonLink>
+          <UiButtonLink
+            :href="profile.links.github"
+            variant="ghost"
+            :new-tab="{ hint: newTabHint }"
+          >
+            <UiIconGithub />
+            {{ profile.ctaLabels.github }}
+          </UiButtonLink>
+        </div>
+        <dl class="mt-10 flex flex-wrap gap-x-9 gap-y-3 border-t border-line pt-6">
+          <div
+            v-for="stat in profile.stats"
+            :key="stat.label"
+            class="flex flex-col-reverse"
+          >
+            <dt class="text-meta text-muted">
+              {{ stat.label }}
+            </dt>
+            <dd class="mb-1.5 font-heading text-stat leading-none font-bold text-ink tabular-nums">
+              {{ stat.value }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
 </template>
 
 <style scoped>

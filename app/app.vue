@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { heroSectionId, mainContentId, navSections, siteMeta } from '~/data/site'
+import { profile } from '~/data/profile'
+import { heroSectionId, mainContentId, navSections, siteMeta, worksSectionId } from '~/data/site'
 </script>
 
 <template>
@@ -20,7 +21,12 @@ import { heroSectionId, mainContentId, navSections, siteMeta } from '~/data/site
       tabindex="-1"
       class="focus:outline-none"
     >
-      <HomeHeroSection :id="heroSectionId" />
+      <HomeHeroSection
+        :id="heroSectionId"
+        :profile="profile"
+        :works-id="worksSectionId"
+        :new-tab-hint="siteMeta.newTabHint"
+      />
       <UiPageSection
         v-for="section in navSections"
         :key="section.id"

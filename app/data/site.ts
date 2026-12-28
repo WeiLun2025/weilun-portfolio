@@ -6,9 +6,12 @@ export const heroSectionId = 'top'
 /** 主要內容的錨點 id；「跳到主要內容」連結跳到這裡 */
 export const mainContentId = 'main'
 
+/** 精選作品的錨點 id；頁首「看作品」按鈕跳到這裡 */
+export const worksSectionId = 'work'
+
 /** 依頁面由上到下的順序排列；導覽列與各區塊都從這裡取 id 與標題 */
 export const navSections: readonly NavSection[] = [
-  { id: 'work', navLabel: '作品', title: '精選作品' },
+  { id: worksSectionId, navLabel: '作品', title: '精選作品' },
   { id: 'skills', navLabel: '技術', title: '技術能力' },
   { id: 'path', navLabel: '經歷', title: '經歷' },
   { id: 'about', navLabel: '關於我', title: '關於我' },
@@ -19,5 +22,6 @@ export const siteMeta: SiteMeta = {
   logo: { text: 'WEILUN', accent: '.', suffix: 'DEV' },
   skipLinkLabel: '跳到主要內容',
   navAriaLabel: '主要導覽',
+  newTabHint: '（在新分頁開啟）',
   copyright: '© 2026 翁偉倫',
 }

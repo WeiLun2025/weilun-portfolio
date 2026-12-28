@@ -23,6 +23,7 @@
 - 不可出現：手機、市話、地址、年齡、期望薪資
 - 不可寫出客戶名稱，模擬考平台寫成「為美語補習班打造的雅思模擬考系統」
 - 對外連結：GitHub https://github.com/WeiLun2025 、Heli Coffee https://heli-coffee.vercel.app/
+- 公開 Email：owen051202@gmail.com（原型中的舊 Email 含手機號碼，不可使用）
 - 介面文字使用繁體中文（台灣用語）
 
 ## 設計規則
@@ -41,7 +42,7 @@
 
 ## 測試規範
 
-- 工具：Vitest + `@nuxt/test-utils`，測試檔放在 `test/`，依類型分 `unit/`、`nuxt/`
+- 工具：Vitest + `@nuxt/test-utils`，測試檔放在 `test/`，依類型分 `unit/`、`nuxt/`；測試共用的輔助程式（例如隱私規則偵測器）放 `test/support/`
 - 只測邏輯與資料規則：
   - composable（例如 `useCountdown`：倒數、歸零行為、卸載時清除 interval，使用 fake timers）
   - `app/data/*.ts` 的資料完整性（必填欄位、連結皆為 https）
