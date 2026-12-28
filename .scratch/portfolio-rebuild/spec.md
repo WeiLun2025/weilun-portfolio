@@ -266,3 +266,4 @@ type ExamPreviewQuestion =
 - 「開發基礎」（Vitest、@nuxt/test-utils、ESLint、三個 npm script、最小測試、GitHub Actions）已完成，拆工作卡時直接標記為完成。
 - 最後一張工作卡是 README：網站簡介與上線網址、技術棧、資料夾結構、架構決策（為什麼資料和元件分離、為什麼抽出 composable）、測試策略（測什麼、不測什麼、為什麼，以及隱私規則測試的用途）、CI 徽章。
 - 用語以 CONTEXT.md 為準：作答介面示意、作品、隱私規則、禁用名單、雇主。
+- 正式網址：https://weilun-portfolio.vercel.app （Vercel，正式分支 `main`；2026-12-29 上線）。
