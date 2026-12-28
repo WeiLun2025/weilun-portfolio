@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 設計系統配色：底 background #07101c、邊框 accent-strong #2a7f9e、W 為 accent #5fe0e4 -->
+  <rect x="1" y="1" width="30" height="30" rx="6" fill="#07101c" stroke="#2a7f9e" stroke-width="2"/>
+  <path d="M7 9.5 L11 22.5 L16 13 L21 22.5 L25 9.5" fill="none" stroke="#5fe0e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

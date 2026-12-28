@@ -189,6 +189,21 @@ export interface SiteLogo {
   suffix: string
 }
 
+/** 分享預覽圖，放在 public */
+export interface SeoImage {
+  path: `/${string}`
+  width: number
+  height: number
+  alt: string
+}
+
+/** 瀏覽器分頁、搜尋引擎與社群分享（LINE、Facebook、LinkedIn）用的資訊；描述文字取自 profile.intro */
+export interface SeoMeta {
+  /** 瀏覽器分頁標題，也是分享時的標題 */
+  title: string
+  image: SeoImage
+}
+
 /** 全站共用、不屬於任何區塊的文字 */
 export interface SiteMeta {
   logo: SiteLogo

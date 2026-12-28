@@ -1,4 +1,4 @@
-import type { NavSection, SiteMeta } from '~/types/portfolio'
+import type { NavSection, SeoMeta, SiteMeta } from '~/types/portfolio'
 
 /** 頁首的錨點 id；Logo 連結回到這裡 */
 export const heroSectionId = 'top'
@@ -23,6 +23,14 @@ export const navSections: readonly NavSection[] = [
   aboutSection,
   contactSection,
 ]
+
+const siteTitle = '翁偉倫 前端工程師作品集'
+
+export const seoMeta: SeoMeta = {
+  title: siteTitle,
+  // 原稿在 design-system/weilun-dev/og-image.html；圖上就是標題文字，替代文字沿用標題
+  image: { path: '/og-image.png', width: 1200, height: 630, alt: siteTitle },
+}
 
 export const siteMeta: SiteMeta = {
   logo: { text: 'WEILUN', accent: '.', suffix: 'DEV' },

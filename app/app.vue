@@ -4,8 +4,33 @@ import { certifications } from '~/data/certifications'
 import { experienceCopy, experiences } from '~/data/experience'
 import { profile } from '~/data/profile'
 import { skillGroups, skillsCopy } from '~/data/skills'
-import { aboutSection, contactSection, experienceSection, heroSectionId, mainContentId, navSections, siteMeta, skillsSection, worksSection, worksSectionId } from '~/data/site'
+import { aboutSection, contactSection, experienceSection, heroSectionId, mainContentId, navSections, seoMeta, siteMeta, skillsSection, worksSection, worksSectionId } from '~/data/site'
 import { works, worksCopy } from '~/data/works'
+
+// 搜尋引擎與社群分享（LINE、Facebook、LinkedIn）的標題、描述與預覽圖
+const { siteUrl } = useRuntimeConfig().public
+const { title, image } = seoMeta
+const description = profile.intro
+const imageUrl = absoluteUrl(siteUrl, image.path)
+useSeoMeta({
+  title,
+  description,
+  ogType: 'website',
+  ogLocale: 'zh_TW',
+  ogSiteName: title,
+  ogTitle: title,
+  ogDescription: description,
+  ogUrl: absoluteUrl(siteUrl, '/'),
+  ogImage: imageUrl,
+  ogImageWidth: image.width,
+  ogImageHeight: image.height,
+  ogImageAlt: image.alt,
+  twitterCard: 'summary_large_image',
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: imageUrl,
+  twitterImageAlt: image.alt,
+})
 </script>
 
 <template>

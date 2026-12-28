@@ -1,0 +1,79 @@
+<!doctype html>
+<!--
+  分享預覽圖（Open Graph）的原稿，1200×630。
+  文案與 app/data/profile.ts、site.ts 一致；顏色、字體、格線來自設計系統 token。
+  重新產生 public/og-image.png（在 repo 根目錄執行，需要網路載入 Google Fonts）：
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless --hide-scrollbars \
+      --window-size=1200,630 --virtual-time-budget=5000 \
+      --screenshot=public/og-image.png design-system/weilun-dev/og-image.html
+-->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+TC:wght@500;700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    padding: 88px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  /* 與 hero 相同的 HUD 格線，往右下淡出 */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--color-line) var(--hero-grid-line), transparent var(--hero-grid-line)),
+      linear-gradient(90deg, var(--color-line) var(--hero-grid-line), transparent var(--hero-grid-line));
+    background-size: var(--hero-grid-size) var(--hero-grid-size);
+    mask-image: radial-gradient(ellipse at 20% 30%, #000 20%, transparent 75%);
+    opacity: 0.6;
+  }
+  body > * { position: relative; }
+  .logo { font: 700 32px var(--font-heading); letter-spacing: var(--nav-logo-tracking); }
+  .logo b { color: var(--color-accent); }
+  .role {
+    display: inline-block;
+    border: 1px solid var(--color-accent-strong);
+    background: var(--color-accent-glow);
+    color: var(--color-accent);
+    font-size: 26px;
+    padding: 8px 20px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 28px;
+  }
+  h1 { font: 700 112px/1.05 var(--font-heading); }
+  .en { margin-top: 16px; font: 600 34px var(--font-heading); color: var(--color-muted); }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--color-line);
+    padding-top: 28px;
+    font-size: 26px;
+    color: var(--color-muted);
+  }
+  .footer strong { color: var(--color-accent); font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="logo">WEILUN<b>.</b>DEV</div>
+  <div>
+    <span class="role">前端工程師 · Vue 3 / Nuxt 4</span>
+    <h1>翁偉倫</h1>
+    <p class="en">Weng Wei Lun</p>
+  </div>
+  <div class="footer">
+    <span>前端工程師作品集</span>
+    <strong>github.com/WeiLun2025</strong>
+  </div>
+</body>
+</html>
