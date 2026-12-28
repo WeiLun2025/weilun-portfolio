@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>翁偉倫 前端工程師作品集</title>
+<meta name="claude:search" content="前端工程師的個人作品集網站，深色科技風格，展示 Vue 3 與 Nuxt 4 專案、技術能力、經歷時間軸與聯絡方式。訪客可以展開每個作品查看技術細節，並前往 GitHub 或已上線的網站。類似工程師 portfolio、個人履歷網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: deep space-navy ground, one cool cyan signal, thin HUD grid lines; the hero picture is a live exam-interface console from his main project. */
+:root{color-scheme:dark;--bg:#07101c;--panel:#0c1828;--line:#1b2c42;--ink:#e7eef7;--mute:#8ea3bb;--sig:#5fe0e4;--sig2:#2a7f9e;--glow:rgba(95,224,228,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+a{color:var(--sig)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(7,16,28,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--sig)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--ink);background:var(--panel)}
+@media(max-width:640px){.logo{display:none}.links{margin-left:0}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">WEILUN<b>.</b>DEV</a>
+  <div class="links">
+    <a href="#work">作品</a><a href="#skills">技術</a><a href="#path">經歷</a><a href="#about">關於我</a><a href="#contact">聯絡</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{position:relative;padding:72px 0 88px;border:0;background:
+ linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,transparent 0,var(--bg) 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:.01em}
+.hero .en{font-family:"Chakra Petch",sans-serif;color:var(--mute);font-size:18px;margin:10px 0 22px}
+.role{display:inline-block;border:1px solid var(--sig2);color:var(--sig);padding:4px 12px;border-radius:4px;font-size:15px;margin-bottom:22px;background:var(--glow)}
+.hero p.intro{font-size:18px;max-width:30em;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font-weight:500;text-decoration:none;font-size:16px;border:1px solid var(--sig);cursor:pointer;font-family:inherit}
+.btn.p{background:var(--sig);color:#05202a}.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.g:hover{border-color:var(--sig)}
+.btn svg{width:18px;height:18px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font:700 34px/1 "Chakra Petch",sans-serif;color:var(--ink);margin-bottom:6px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+/* the console: a stylised exam interface */
+.con{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 0 0 1px rgba(95,224,228,.08),0 30px 80px -30px rgba(95,224,228,.25);overflow:hidden;font-size:13px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0a1524}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bar .t{color:var(--mute);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font:600 15px "Chakra Petch",sans-serif;color:var(--sig);font-variant-numeric:tabular-nums}
+.panes{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);height:300px}
+.pane{padding:16px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pane+.pane{border-left:1px solid var(--line)}
+.pane h4{margin:0 0 10px;font-size:13px;color:var(--ink)}
+.ln{height:7px;border-radius:4px;background:#1a2a3f;margin:0 0 9px}
+.q{margin:0 0 14px;color:var(--mute);line-height:1.6}
+.q b{color:var(--ink);margin-right:6px;font-family:"Chakra Petch",sans-serif}
+.blank{display:inline-block;width:72px;border-bottom:1.5px solid var(--sig);height:16px;vertical-align:-3px;position:relative}
+.blank.typed::after{content:"Clearwater";position:absolute;left:2px;bottom:1px;font-size:12px;color:var(--sig);animation:type 1.4s steps(10) 1.2s both;white-space:nowrap;overflow:hidden;width:100%}
+@keyframes type{from{width:0}to{width:100%}}
+.opt{display:flex;gap:6px;margin-top:6px}
+.opt span{border:1px solid var(--line);border-radius:4px;padding:1px 8px;font-size:11px}
+.opt span.on{border-color:var(--sig);color:var(--sig);background:var(--glow)}
+.prog{display:flex;gap:4px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.prog i{width:16px;height:16px;border-radius:3px;border:1px solid var(--line);font:normal 9px/14px "Chakra Petch";text-align:center;color:var(--mute)}
+.prog i.d{background:var(--sig2);border-color:var(--sig2);color:var(--ink)}
+.cap{font-size:13px;color:var(--mute);margin-top:12px;text-align:right}
+@media(max-width:480px){.panes{height:260px}.pane:first-child .ln:nth-child(n+6){display:none}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="role">前端工程師 · Vue 3 / Nuxt 4</span>
+    <h1>翁偉倫</h1>
+    <div class="en">Weng Wei Lun</div>
+    <p class="intro">我負責從需求釐清、介面實作到 API 串接，把複雜的流程做成順手的介面。最近一年，我獨立完成一套線上模擬考平台，也重構了一個沒有文件的舊系統。</p>
+    <div class="cta">
+      <a class="btn p" href="#work">看作品</a>
+      <a class="btn g" href="https://github.com/WeiLun2025" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+    </div>
+    <div class="stats">
+      <div><b>24</b>模擬考平台頁面</div>
+      <div><b>108</b>重構的 Vue 元件</div>
+      <div><b>33</b>還原重建的 API</div>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <div class="con" aria-label="線上模擬考平台的作答介面示意">
+      <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="t">Reading · Part 1 · 雙欄獨立捲動</span><span class="timer" id="tm">59:59</span></div>
+      <div class="panes">
+        <div class="pane">
+          <h4>Reviving Clearwater Bay</h4>
+          <div class="ln" style="width:96%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div>
+          <div class="ln" style="width:94%;margin-top:16px"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div>
+          <div class="ln" style="width:93%;margin-top:16px"></div><div class="ln" style="width:89%"></div><div class="ln" style="width:95%"></div><div class="ln" style="width:52%"></div>
+          <div class="ln" style="width:91%;margin-top:16px"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:66%"></div>
+        </div>
+        <div class="pane">
+          <div class="q"><b>1</b>The project began in <span class="blank typed"></span> Bay.</div>
+          <div class="q"><b>2</b>Waste was discharged directly into the water.<div class="opt"><span class="on">TRUE</span><span>FALSE</span><span>NOT GIVEN</span></div></div>
+          <div class="q"><b>3</b>Local fishermen supported the plan.<div class="opt"><span>TRUE</span><span>FALSE</span><span>NOT GIVEN</span></div></div>
+          <div class="q"><b>4</b>Funding was cut in <span class="blank"></span>.</div>
+          <div class="q"><b>5</b>Choose the correct heading.<div class="opt"><span>A</span><span>B</span><span>C</span><span>D</span></div></div>
+        </div>
+      </div>
+      <div class="prog" id="pg"></div>
+    </div>
+    <figcaption class="cap">重現我開發的雅思閱讀作答介面：左右兩欄各自捲動，填空題直接在題目行內作答</figcaption>
+  </figure>
+</div></header>
+
+<style>
+.work{display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px}
+.card.feat{border-color:var(--sig2);background:linear-gradient(135deg,rgba(95,224,228,.06),transparent 50%),var(--panel)}
+.card h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:14px}
+.card p{margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-size:13px;padding:2px 10px;border-radius:4px;border:1px solid var(--line);color:var(--mute)}
+.nums{display:flex;gap:28px;flex-wrap:wrap}
+.nums div{font-size:13px;color:var(--mute)}.nums b{display:block;font:700 26px/1.1 "Chakra Petch",sans-serif;color:var(--sig)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.card li{padding-left:18px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border:1.5px solid var(--sig);transform:rotate(45deg)}
+.card li strong{color:var(--ink)}
+.card li span{color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-weight:500;text-decoration:none;min-height:44px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.2)}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.small .card{display:block;padding:24px}
+.small h3{font-size:20px}
+@media(max-width:820px){.card{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px}}
+</style>
+<section id="work"><div class="wrap">
+  <h2>精選作品</h2>
+  <p class="lead">前三個是在台灣知識庫的工作專案，Heli Coffee 是我幫朋友的咖啡店做的網站，已經上線。</p>
+  <div class="work">
+
+    <article class="card feat">
+      <div>
+        <h3>IELTS 線上模擬考平台</h3>
+        <div class="meta">工作專案 · 2026/8 – 進行中 · 獨立開發前後台</div>
+        <p>為美語補習班打造的雅思模擬考系統，包含學生作答前台和教師出題後台。AI 評分與口說出題由組長負責，其餘由我完成。</p>
+        <div class="tags"><span>Nuxt 4</span><span>Vue 3</span><span>Supabase</span><span>Tailwind CSS</span></div>
+        <div class="nums"><div><b>24</b>頁面</div><div><b>28</b>元件</div><div><b>20</b>支 API</div></div>
+      </div>
+      <ul>
+        <li><strong>完整考試介面：</strong><span>聽力 4 個 Part、閱讀 3 個 Part、寫作 2 個 Part，包含雙欄獨立捲動、行內填空、作答進度和倒數計時。</span></li>
+        <li><strong>題目編輯器：</strong><span>支援 5 種題型。筆記表格可以自由增減欄列，同一格內可以混合文字和填空。</span></li>
+        <li><strong>發布檢查與鎖定：</strong><span>發布前自動檢查聽力和閱讀是否各 40 題、寫作欄位是否完整，並列出缺漏；已發布的試卷會鎖定，避免學生作答中途題目被改動。</span></li>
+        <li><strong>編輯防呆：</strong><span>切換科目時保留未儲存內容，重新整理或離開頁面前會提醒。</span></li>
+        <li><strong>權限管理：</strong><span>學生、教師、管理者 3 種角色，以 Supabase Auth 加 RLS 控管；新帳號產生一次性臨時密碼，登入 10 小時後自動登出。</span></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>購課平台重構：Nuxt 2 → Nuxt 4</h3>
+        <div class="meta">工作專案 · 2026/3 – 2026/8 · 獨立負責</div>
+        <p>接手時沒有 API 文件，舊的 Git 紀錄也不完整。我先把舊系統跑起來弄懂，再整個升級到 Nuxt 4。</p>
+        <div class="tags"><span>Nuxt 4</span><span>Tailwind CSS v4</span><span>Docker</span><span>SSR</span></div>
+        <div class="nums"><div><b>16</b>頁面</div><div><b>108</b>元件</div><div><b>33</b>支 API</div></div>
+      </div>
+      <ul>
+        <li><strong>還原 API：</strong><span>用 Docker 架起舊專案，透過 Chrome DevTools 分析正式站的請求，以 Nuxt server routes 重建 33 支 API，並還原課程、組合、家教 3 種商品的購物車資料邏輯。</span></li>
+        <li><strong>SSR 資料規範：</strong><span>統一使用 useAsyncData 取得資料並設定預設值，減少載入時的畫面異常。</span></li>
+        <li><strong>篩選狀態放進網址：</strong><span>分類、標籤和排序都由 URL Query 管理，網址和畫面永遠同步，可以直接分享篩選結果。</span></li>
+        <li><strong>共用元件：</strong><span>涵蓋首頁、課程、師資、購物車等 9 個模組，另外做了圖片 Fallback 和價格格式化工具。</span></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Heli Coffee 咖啡選品網站</h3>
+        <div class="meta">接案作品 · 2026/1 – 2026/5 · 已上線</div>
+        <p>小型咖啡店的商品展示與線上訂購網站。店家可以直接在 Google Sheets 更新商品，不用學新工具。</p>
+        <div class="tags"><span>Nuxt 4</span><span>Pinia</span><span>Tailwind CSS</span><span>Google Apps Script</span><span>Cloudinary</span><span>Vercel</span></div>
+        <a class="live" href="https://heli-coffee.vercel.app/" target="_blank" rel="noopener">前往網站 heli-coffee.vercel.app</a>
+      </div>
+      <ul>
+        <li><strong>依店家規模設計流程：</strong><span>訂單量不大，所以不串金流。送出後由 GAS 把訂單寄到店家信箱，店家再電話確認，省下營運成本。</span></li>
+        <li><strong>常溫與冷藏分開下單：</strong><span>兩種商品的寄送方式不同，購物車會自動拆成兩張訂單，並在前端提醒和驗證。</span></li>
+        <li><strong>解決圖片載入問題：</strong><span>Google Drive 圖片常載入失敗，我從執行紀錄找出是 Rate Limit，把圖片遷移到 Cloudinary 後就穩定了。</span></li>
+      </ul>
+    </article>
+
+    <div class="small">
+      <article class="card">
+        <h3>CRM 系統核心模組</h3>
+        <div class="meta">工作專案 · 2025/8 – 2026/2</div>
+        <p>參與第一階段建置，獨立開發功能、身分、帳號、單位 4 個管理介面，並做了可重複使用的表單和列表元件。完成 MVP 後整理程式碼交接給維護團隊。</p>
+        <div class="tags"><span>Vue 3</span><span>RESTful API</span><span>共用元件</span></div>
+      </article>
+      <article class="card">
+        <h3>WebP 圖片閱讀器</h3>
+        <div class="meta">個人練習</div>
+        <p>用 Electron 和 JavaScript 做的桌面應用程式，用來練習桌面開發、圖片處理和互動操作。</p>
+        <div class="tags"><span>Electron</span><span>JavaScript</span></div>
+      </article>
+      <article class="card">
+        <h3>微控制器警示燈</h3>
+        <div class="meta">產業新尖兵課程 · 2023</div>
+        <p>用 MicroPython 控制的警示燈，是我第一個動手做的硬體專案，也是讓我決定轉往技術領域的起點。</p>
+        <div class="tags"><span>MicroPython</span><span>嵌入式</span></div>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sk div{background:var(--bg);padding:26px}
+.sk h3{font-size:19px;margin-bottom:16px;color:var(--sig)}
+.sk ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{padding:5px 12px;border-radius:4px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.ai{margin-top:20px;padding:24px 26px;border-left:3px solid var(--sig);background:var(--panel);border-radius:0 10px 10px 0}
+.ai h3{font-size:19px;margin-bottom:8px}.ai p{margin:0;color:var(--mute);max-width:70ch}
+</style>
+<section id="skills"><div class="wrap">
+  <h2>技術能力</h2>
+  <p class="lead">以 Vue 3 和 Nuxt 為核心，也能處理資料庫權限、API 串接和本地開發環境。</p>
+  <div class="sk">
+    <div><h3>前端開發</h3><ul><li>JavaScript ES6+</li><li>HTML5</li><li>CSS3</li><li>Vue 3</li><li>Nuxt 4</li><li>Pinia</li><li>VueUse</li><li>Tailwind CSS</li><li>RWD</li><li>Figma 實作</li></ul></div>
+    <div><h3>資料與後端協作</h3><ul><li>Supabase SDK</li><li>Supabase Auth</li><li>RLS 權限</li><li>PostgreSQL</li><li>RESTful API</li><li>Google Apps Script</li><li>PHP 基礎</li></ul></div>
+    <div><h3>開發工具</h3><ul><li>Git</li><li>GitHub</li><li>NVM</li><li>Docker</li><li>Chrome DevTools</li><li>SonarQube</li><li>Vercel</li></ul></div>
+    <div><h3>AI 協作開發</h3><ul><li>Claude Code CLI</li><li>Skills 知識庫</li><li>ChatGPT</li><li>Gemini</li></ul></div>
+  </div>
+  <div class="ai">
+    <h3>我怎麼和 AI 一起寫程式</h3>
+    <p>我用 Claude Code 理解既有程式碼、討論實作方案和產生初稿，再自己檢視、調整並測試整合。AI 幫我加快速度，但需求理解、程式碼品質和功能驗證仍然由我負責。</p>
+  </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 36px 40px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.tl li.now::before{border-color:var(--sig);background:var(--sig);box-shadow:0 0 0 5px var(--glow)}
+.tl time{font:600 14px "Chakra Petch",sans-serif;color:var(--sig)}
+.tl h3{font-size:20px;margin:4px 0 6px}
+.tl p{margin:0;color:var(--mute);max-width:64ch}
+</style>
+<section id="path"><div class="wrap">
+  <h2>經歷</h2>
+  <p class="lead">從資訊科畢業、念語文、在日本和保險業工作，最後回到寫程式。</p>
+  <ol class="tl">
+    <li class="now"><time>2025/8 – 現在</time><h3>前端工程師 · 台灣知識庫股份有限公司</h3><p>開發企業內部系統與網站前端，包含 CRM 核心模組、購課平台 Nuxt 4 重構，以及線上模擬考平台。</p></li>
+    <li><time>2025/7</time><h3>完成緯育 TibaMe 前端工程師專業培訓</h3><p>系統學習前端開發，正式轉職成為前端工程師。</p></li>
+    <li><time>2023</time><h3>產業新尖兵 · 嵌入式機器學習課程</h3><p>學習 Python 與 C 語言，用 MicroPython 做出微控制器警示燈，確定自己想往技術領域發展。</p></li>
+    <li><time>2018 – 2025</time><h3>行政、保險與日本服務業</h3><p>在南山產險、富邦人壽處理文件審核與客戶規劃，也在日本滑雪場和京都民宿用中、英、日文接待旅客。這些經驗讓我習慣和不同的人溝通，把模糊的需求問清楚。</p></li>
+    <li><time>2009 – 2016</time><h3>淡水商工資訊科 → 慈濟大學東方語文學系</h3><p>高職打下資訊基礎，大學主修語文。</p></li>
+  </ol>
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+.ab p{margin:0 0 16px;max-width:62ch}
+.certs{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.certs div{background:var(--panel);padding:16px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.certs b{font-weight:500}.certs span{color:var(--mute);font-size:14px}
+.certs h3{font-size:17px;padding:14px 20px;background:var(--bg);color:var(--sig)}
+@media(max-width:820px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="wrap">
+  <h2>關於我</h2>
+  <div class="ab" style="margin-top:28px">
+    <div>
+      <p>我的轉職路線不算直線，但每一段都留下了有用的東西。保險和行政工作讓我習慣仔細核對每個細節，在日本工作則讓我學會在陌生環境裡快速適應、主動溝通。</p>
+      <p>寫程式之後，我最在意的是「理解使用情境再選技術」。像 Heli Coffee 不串金流、改用 Google Sheets 管理商品，就是因為那最適合一間小咖啡店。</p>
+      <p>接下來我想繼續深化元件設計、狀態管理、SSR 和效能優化，也希望加入重視程式碼品質和團隊協作的開發團隊。</p>
+    </div>
+    <div class="certs">
+      <h3>證照與語言</h3>
+      <div><b>JLPT N2</b><span>日本國際交流基金</span></div>
+      <div><b>BJT 商務日語 J3</b><span>日本漢字能力檢定協會</span></div>
+      <div><b>丙級網頁設計技術士</b><span>勞動部</span></div>
+      <div><b>丙級電腦軟體應用技術士</b><span>勞動部</span></div>
+      <div><b>語言</b><span>中文 · 日文（中等）· 台語（略懂）</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#contact{text-align:center;padding:100px 0;background:radial-gradient(ellipse at 50% 0,rgba(95,224,228,.1),transparent 60%)}
+#contact h2{margin-bottom:14px}
+#contact .lead{margin:0 auto 32px}
+.mail{font:600 clamp(18px,3vw,26px) "Chakra Petch","Noto Sans TC",sans-serif;color:var(--ink);word-break:break-all;margin-bottom:24px}
+#contact .cta{justify-content:center}
+#ok{min-height:24px;color:var(--sig);font-size:14px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<section id="contact"><div class="wrap">
+  <h2>一起合作</h2>
+  <p class="lead">正在尋找台北、新北的前端工程師職缺，也可以遠端工作。歡迎來信聊聊。</p>
+  <div class="mail">a0977427590@gmail.com</div>
+  <div class="cta">
+    <button class="btn p" id="cp" type="button">複製 Email</button>
+    <a class="btn g" href="mailto:a0977427590@gmail.com">寄信</a>
+    <a class="btn g" href="https://github.com/WeiLun2025" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div id="ok" aria-live="polite"></div>
+</div></section>
+<footer>© 2026 翁偉倫 · 使用 HTML 與 CSS 手刻</footer>
+
+<script>
+{
+  const tm=document.getElementById('tm');
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let s=59*60+59;
+  const f=n=>String(n).padStart(2,'0');
+  if(!still) setInterval(()=>{s=s>0?s-1:3599;tm.textContent=f(Math.floor(s/60))+':'+f(s%60)},1000);
+
+  const done=[1,2];
+  document.getElementById('pg').innerHTML=Array.from({length:13},(_,i)=>`<i class="${done.includes(i+1)?'d':''}">${i+1}</i>`).join('');
+
+  const ok=document.getElementById('ok');
+  document.getElementById('cp').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('a0977427590@gmail.com');ok.textContent='已複製 Email'}
+    catch(e){ok.textContent='無法自動複製，請手動選取上方的 Email'}
+  });
+
+  const links=[...document.querySelectorAll('.links a')];
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(x=>io.observe(x));
+}
+</script>
+</body>
+</html>
