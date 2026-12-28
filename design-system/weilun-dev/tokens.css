@@ -1,37 +1,148 @@
-/* WEILUN.DEV design tokens
- * 數值取自 docs/reference/index.html（設計原型），與 tokens.json 保持一致。
- * 命名採 Tailwind v4 慣例（--color-*、--font-*），之後可直接放進 @theme。
- */
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
 
+/* === PRIMITIVES === */
 :root {
-  color-scheme: dark;
+  --primitive-color-navy-600: #2b4060;
+  --primitive-color-navy-700: #1b2c42;
+  --primitive-color-navy-750: #1a2a3f;
+  --primitive-color-navy-800: #13233a;
+  --primitive-color-navy-850: #0c1828;
+  --primitive-color-navy-900: #0a1524;
+  --primitive-color-navy-950: #07101c;
+  --primitive-color-slate-100: #e7eef7;
+  --primitive-color-slate-400: #8ea3bb;
+  --primitive-color-slate-600: #5b6f86;
+  --primitive-color-cyan-300: #8aeaed;
+  --primitive-color-cyan-400: #5fe0e4;
+  --primitive-color-cyan-500: #3fc9ce;
+  --primitive-color-cyan-700: #2a7f9e;
+  --primitive-color-cyan-950: #05202a;
+  --primitive-color-green-400: #4ade80;
+  --primitive-space-0: 0;
+  --primitive-space-1: 0.25rem;
+  --primitive-space-2: 0.5rem;
+  --primitive-space-3: 0.75rem;
+  --primitive-space-4: 1rem;
+  --primitive-space-5: 1.25rem;
+  --primitive-space-6: 1.5rem;
+  --primitive-space-7: 1.75rem;
+  --primitive-space-8: 2rem;
+  --primitive-space-10: 2.5rem;
+  --primitive-space-12: 3rem;
+  --primitive-space-16: 4rem;
+  --primitive-space-22: 5.5rem;
+  --primitive-font-size-xs: 0.8125rem;
+  --primitive-font-size-sm: 0.875rem;
+  --primitive-font-size-md: 0.9375rem;
+  --primitive-font-size-base: 1rem;
+  --primitive-font-size-lg: 1.125rem;
+  --primitive-font-size-xl: 1.25rem;
+  --primitive-font-size-2xl: 1.625rem;
+  --primitive-font-size-3xl: 2.125rem;
+  --primitive-radius-sm: 4px;
+  --primitive-radius-md: 6px;
+  --primitive-radius-lg: 10px;
+  --primitive-radius-full: 9999px;
+  --primitive-duration-fast: 150ms;
+}
 
-  /* === 色彩 === */
-  --color-background: #07101c;   /* 原型 --bg */
-  --color-panel: #0c1828;        /* 原型 --panel：卡片、主控台 */
-  --color-panel-bar: #0a1524;    /* 主控台標題列 */
-  --color-line: #1b2c42;         /* 原型 --line：邊框、分隔線、格線 */
-  --color-skeleton: #1a2a3f;     /* 主控台內文骨架線 */
-  --color-ink: #e7eef7;          /* 原型 --ink：主要文字 */
-  --color-muted: #8ea3bb;        /* 原型 --mute：次要文字 */
-  --color-accent: #5fe0e4;       /* 原型 --sig：唯一強調色 */
-  --color-accent-strong: #2a7f9e;/* 原型 --sig2：強調邊框、已作答題號 */
-  --color-accent-glow: rgba(95, 224, 228, 0.14); /* 原型 --glow：標籤底、選取狀態 */
-  --color-on-accent: #05202a;    /* 強調色按鈕上的文字 */
-  --color-live: #4ade80;         /* 「已上線」狀態點 */
-
-  /* === 字體 === */
+/* === SEMANTIC === */
+:root {
+  --color-background: #07101c;
+  --color-panel: #0c1828;
+  --color-panel-hover: #13233a;
+  --color-panel-bar: #0a1524;
+  --color-skeleton: #1a2a3f;
+  --color-line: #1b2c42;
+  --color-line-strong: #2b4060;
+  --color-ink: #e7eef7;
+  --color-muted: #8ea3bb;
+  --color-disabled: #5b6f86;
+  --color-accent: #5fe0e4;
+  --color-accent-hover: #8aeaed;
+  --color-accent-active: #3fc9ce;
+  --color-accent-strong: #2a7f9e;
+  --color-accent-glow: rgba(95, 224, 228, 0.14);
+  --color-on-accent: #05202a;
+  --color-live: #4ade80;
+  --color-ring: #5fe0e4;
   --font-heading: "Chakra Petch", "Noto Sans TC", sans-serif;
   --font-body: "Noto Sans TC", system-ui, sans-serif;
+  --text-caption: 0.8125rem;
+  --text-meta: 0.875rem;
+  --text-ui: 0.9375rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-h4: 1.25rem;
+  --text-stat: 2.125rem;
+  --text-h3: clamp(1.375rem, 2.6vw, 1.75rem);
+  --text-h2: clamp(1.75rem, 4vw, 2.5rem);
+  --text-h1: clamp(2.5rem, 6vw, 4rem);
+  --leading-tight: 1.1;
+  --leading-snug: 1.6;
+  --leading-body: 1.7;
+  --spacing-inline: 0.5rem;
+  --spacing-stack: 1rem;
+  --spacing-card-gap: 1.25rem;
+  --spacing-card-pad: 1.75rem;
+  --spacing-card-pad-sm: 1.25rem;
+  --spacing-column-gap: 3rem;
+  --spacing-lead-gap: 2.5rem;
+  --spacing-section: 5.5rem;
+  --spacing-section-sm: 4rem;
+  --spacing-gutter: 1.25rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+  --breakpoint-xs: 30rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --layout-container: 73.75rem;
+  --layout-nav-height: 60px;
+  --layout-measure: 62ch;
+  --layout-tap-min: 44px;
+  --motion-duration: 150ms;
+  --motion-easing: ease-in-out;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+}
 
-  /* === 圓角 === */
-  --radius-sm: 4px;   /* 標籤、技能 chip、角色徽章 */
-  --radius-md: 6px;   /* 按鈕、導覽連結 */
-  --radius-lg: 10px;  /* 卡片、主控台、群組框 */
-
-  /* === 版面 === */
-  --container-max: 1180px;
-  --container-padding: 20px;
-  --section-padding-y: 88px;
-  --nav-height: 60px;
+/* === COMPONENTS === */
+:root {
+  --button-height: 46px;
+  --button-padding-x: 1.25rem;
+  --button-radius: 6px;
+  --button-primary-bg: #5fe0e4;
+  --button-primary-fg: #05202a;
+  --button-primary-hover-bg: #8aeaed;
+  --button-primary-active-bg: #3fc9ce;
+  --button-ghost-fg: #e7eef7;
+  --button-ghost-border: #1b2c42;
+  --button-ghost-hover-border: #5fe0e4;
+  --button-ghost-active-bg: #0c1828;
+  --button-disabled-bg: #1b2c42;
+  --button-disabled-fg: #5b6f86;
+  --card-bg: #0c1828;
+  --card-border: #1b2c42;
+  --card-featured-border: #2a7f9e;
+  --card-link-hover-border: #2b4060;
+  --card-radius: 10px;
+  --nav-link-fg: #8ea3bb;
+  --nav-link-hover-fg: #e7eef7;
+  --nav-link-hover-bg: #0c1828;
+  --nav-link-current-fg: #e7eef7;
+  --nav-link-current-bg: #0c1828;
+  --tag-fg: #8ea3bb;
+  --tag-border: #1b2c42;
+  --tag-radius: 4px;
+  --chip-bg: #0c1828;
+  --chip-border: #1b2c42;
+  --chip-selected-fg: #5fe0e4;
+  --chip-selected-border: #5fe0e4;
+  --chip-selected-bg: rgba(95, 224, 228, 0.14);
+  --link-fg: #5fe0e4;
+  --link-hover-fg: #8aeaed;
 }
