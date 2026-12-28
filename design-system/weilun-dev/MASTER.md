@@ -15,7 +15,7 @@
 深色科技風，但簡潔。深海軍藍底、單一冷青色訊號、細 HUD 格線，主視覺是首頁「活的」雅思作答介面。
 
 - 只有一個強調色（`accent`）；綠色 `live` 只用在「已上線」狀態點
-- 用 1px `line` 分區，不用陰影堆層次；唯一的光暈陰影在主控台
+- 用 1px `line` 分區，不用陰影堆層次；唯一的光暈陰影在作答介面示意
 - 只有深色模式
 
 ## 2. 色彩
@@ -23,10 +23,10 @@
 | 語意 token | 值 | 用途 |
 |---|---|---|
 | `--color-background` | `#07101c` | 頁面底色 |
-| `--color-panel` | `#0c1828` | 卡片、主控台、chip |
+| `--color-panel` | `#0c1828` | 卡片、作答介面示意、chip |
 | `--color-panel-hover` | `#13233a` | 可點擊面板 hover |
-| `--color-panel-bar` | `#0a1524` | 主控台標題列 |
-| `--color-skeleton` | `#1a2a3f` | 主控台示意線 |
+| `--color-panel-bar` | `#0a1524` | 作答介面示意標題列 |
+| `--color-skeleton` | `#1a2a3f` | 作答介面示意示意線 |
 | `--color-line` | `#1b2c42` | 邊框、分隔線、格線 |
 | `--color-line-strong` | `#2b4060` | 可點擊卡片 hover 邊框 |
 | `--color-ink` | `#e7eef7` | 主要文字 |
@@ -70,7 +70,7 @@
 
 | Token | 值 | 用途 |
 |---|---|---|
-| `--text-caption` | 13px | 標籤、主控台、圖說 |
+| `--text-caption` | 13px | 標籤、作答介面示意、圖說 |
 | `--text-meta` | 14px | 卡片 meta、統計說明、證照說明 |
 | `--text-ui` | 15px | 導覽連結、技能 chip、角色徽章 |
 | `--text-body` | 16px | 內文、按鈕 |
@@ -81,7 +81,7 @@
 | `--text-h2` | 28 → 40px（clamp） | 區塊標題 |
 | `--text-h1` | 40 → 64px（clamp） | hero 名字 |
 
-**行高**：標題 `--leading-tight` 1.1、主控台題目 `--leading-snug` 1.6、內文 `--leading-body` 1.7。
+**行高**：標題 `--leading-tight` 1.1、作答介面示意題目 `--leading-snug` 1.6、內文 `--leading-body` 1.7。
 數字一律 `font-variant-numeric: tabular-nums`。段落最大寬 `--layout-measure` 62ch。
 
 ## 4. 間距
@@ -101,7 +101,7 @@
 
 ## 5. 圓角
 
-`--radius-sm` 4px（標籤、chip、徽章）· `--radius-md` 6px（按鈕、導覽連結）· `--radius-lg` 10px（卡片、主控台、群組框）· `--radius-full`（狀態點、時間軸節點）
+`--radius-sm` 4px（標籤、chip、徽章）· `--radius-md` 6px（按鈕、導覽連結）· `--radius-lg` 10px（卡片、作答介面示意、群組框）· `--radius-full`（狀態點、時間軸節點）
 
 ## 6. RWD 斷點
 
@@ -110,10 +110,10 @@
 | 斷點 | 寬度 | 版面變化 |
 |---|---|---|
 | 基準 | 360px 起 | 全部單欄；Logo 隱藏，導覽列可橫向捲動 |
-| `xs` | 480px | 主控台高度 260 → 300px，顯示完整示意線 |
+| `xs` | 480px | 作答介面示意高度 260 → 300px，顯示完整示意線 |
 | `sm` | 640px | 導覽列顯示 Logo |
 | `md` | 768px | 作品卡、關於我改兩欄；卡片內距與區塊間距改用大尺寸 |
-| `lg` | 1024px | hero 改兩欄（文字 + 主控台） |
+| `lg` | 1024px | hero 改兩欄（文字 + 作答介面示意） |
 | 容器 | 1180px | `--layout-container` 置中，左右 20px |
 
 規則：grid 欄位一律 `minmax(0, 1fr)`；**360px 寬不可出現水平捲動**。
@@ -175,7 +175,7 @@ default 字 `accent`；hover 字 `accent-hover` + 底線；focus-visible focus r
 |---|---|---|
 | 標籤（`--tag-*`，不可點） | `text-caption`、字 `muted`、邊框 `line`、`radius-sm` | — |
 | 技能 chip（`--chip-*`，不可點） | 底 `panel`、邊框 `line`、`text-ui` | — |
-| 主控台選項 | 邊框 `line` | 字與邊框 `accent`、底 `accent-glow` |
+| 作答介面示意選項 | 邊框 `line` | 字與邊框 `accent`、底 `accent-glow` |
 
 ### 群組框（技能、證照）
 
@@ -185,15 +185,18 @@ default 字 `accent`；hover 字 `accent-hover` + 底線；focus-visible focus r
 
 1px `line` 直線；節點 15px 圓、2px `line` 邊框；目前節點填 `accent` 並加 `0 0 0 5px accent-glow`。日期 Chakra Petch 600、`accent`。
 
-### 主控台（hero 主視覺）
+### 作答介面示意（hero 主視覺）
 
 底 `panel`、`radius-lg`、陰影 `0 0 0 1px rgba(95,224,228,.08), 0 30px 80px -30px rgba(95,224,228,.25)`。標題列底 `panel-bar`；計時器 Chakra Petch 600、`accent`、tabular-nums。左右兩欄各自捲動。整塊是示意，用 `aria-label` 說明，內部不可聚焦。
 
+- 尺寸一律用 `--exam-preview-*` component token。這是縮小版的考試畫面，選項（11px）、填空答案（12px）、進度題號（9px）刻意小於 §3 字級表，只用在這裡。
+- 進度列：已作答格 底 `accent`、字 `on-accent`（10.6:1）；未作答格 邊框 `line`、字 `muted`。原型的 `accent-strong` 底配 `ink` 字只有 3.9:1，未採用。
+
 ## 8. 動態
 
-- **全站只有一個主視覺動畫**：主控台的倒數計時與填空打字。不加進場、捲動觸發、parallax 或 hover 位移。
+- **全站只有一個主視覺動畫**：作答介面示意的倒數計時與填空打字。不加進場、捲動觸發、parallax 或 hover 位移。
 - 狀態變化只用 §7 的 150ms 顏色過渡。
-- `prefers-reduced-motion: reduce`：關閉所有 animation / transition、`scroll-behavior: auto`；主控台停止倒數、直接顯示填好的答案。
+- `prefers-reduced-motion: reduce`：關閉所有 animation / transition、`scroll-behavior: auto`；作答介面示意停止倒數、直接顯示填好的答案。
 
 ## 9. 禁止事項
 
@@ -229,7 +232,7 @@ default 字 `accent`；hover 字 `accent-hover` + 底線；focus-visible focus r
 
 **圖片與媒體**
 - [ ] 有意義的圖片有 `alt`；裝飾圖 `alt=""` 或 `aria-hidden="true"`
-- [ ] 主控台示意有 `aria-label`，計時器數字不會被螢幕閱讀器每秒朗讀（不放 `aria-live`）
+- [ ] 作答介面示意示意有 `aria-label`，計時器數字不會被螢幕閱讀器每秒朗讀（不放 `aria-live`）
 - [ ] OG 圖與 favicon 存在
 
 **互動與狀態**
@@ -240,7 +243,7 @@ default 字 `accent`；hover 字 `accent-hover` + 底線；focus-visible focus r
 - [ ] 點擊區至少 44 × 44px
 
 **動態**
-- [ ] 開啟 `prefers-reduced-motion` 後沒有任何動畫，主控台顯示完成狀態
+- [ ] 開啟 `prefers-reduced-motion` 後沒有任何動畫，作答介面示意顯示完成狀態
 - [ ] 沒有閃爍超過每秒 3 次的內容
 
 **工具驗證**

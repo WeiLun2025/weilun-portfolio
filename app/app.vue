@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { examPreview } from '~/data/exam-preview'
 import { profile } from '~/data/profile'
 import { heroSectionId, mainContentId, navSections, siteMeta, worksSectionId } from '~/data/site'
 </script>
@@ -24,6 +25,7 @@ import { heroSectionId, mainContentId, navSections, siteMeta, worksSectionId } f
       <HomeHeroSection
         :id="heroSectionId"
         :profile="profile"
+        :exam-preview="examPreview"
         :works-id="worksSectionId"
         :new-tab-hint="siteMeta.newTabHint"
       />

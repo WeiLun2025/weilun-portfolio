@@ -23,6 +23,43 @@ export interface Profile {
   }
 }
 
+interface ExamPreviewQuestionBase {
+  number: number
+  /** 已作答時的答案；沒有就是未作答 */
+  answer?: string
+}
+
+/** 行內填空題：題目在空格前後各一段 */
+export interface ExamPreviewBlankQuestion extends ExamPreviewQuestionBase {
+  kind: 'blank'
+  before: string
+  after: string
+}
+
+/** 選擇題（是非、標題配對等） */
+export interface ExamPreviewChoiceQuestion extends ExamPreviewQuestionBase {
+  kind: 'choice'
+  prompt: string
+  options: string[]
+}
+
+export type ExamPreviewQuestion = ExamPreviewBlankQuestion | ExamPreviewChoiceQuestion
+
+/** 作答介面示意（見 CONTEXT.md）的內容 */
+export interface ExamPreview {
+  /** 給螢幕閱讀器的說明：這是示意圖，不是可操作的表單 */
+  ariaLabel: string
+  /** 標題列文字 */
+  barTitle: string
+  /** 計時器起始秒數 */
+  durationSeconds: number
+  passageTitle: string
+  questions: ExamPreviewQuestion[]
+  /** 進度列的總題數（可多於畫面上列出的題目） */
+  totalQuestions: number
+  caption: string
+}
+
 /** 導覽列可跳轉的頁面區塊 */
 export interface NavSection {
   /** 錨點 id，也是導覽連結的 hash */

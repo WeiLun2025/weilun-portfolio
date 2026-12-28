@@ -138,7 +138,7 @@ Status: ready-for-agent
 | skills | 四個技能群組、AI 協作說明 |
 | experience | 五段經歷，其中一段標記為目前 |
 | certifications | 證照（名稱、發證單位）與語言 |
-| exam-demo | 作答介面示意的內容：文章標題、題目、各題作答狀態、總題數、填空答案 |
+| exam-preview | 作答介面示意的內容：文章標題、題目、各題作答狀態、總題數、填空答案 |
 
 主要型別形狀（欄位名稱實作時可調整，結構以此為準）：
 
@@ -158,13 +158,10 @@ interface Work {
   liveUrl?: `https://${string}`
 }
 
-interface ExamDemoQuestion {
-  number: number
-  prompt: string
-  kind: 'blank' | 'choice'
-  options?: string[]
-  answer?: string         // 已作答時的答案；未作答則無
-}
+// 實作時改為判別聯合：填空題的題目分成空格前後兩段，選擇題才有選項
+type ExamPreviewQuestion =
+  | { number: number; kind: 'blank'; before: string; after: string; answer?: string }
+  | { number: number; kind: 'choice'; prompt: string; options: string[]; answer?: string }
 ```
 
 - 所有對外連結型別上限定為 https 字串。

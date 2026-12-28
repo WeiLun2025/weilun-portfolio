@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] useCountdown：輸入起始秒數，輸出剩餘秒數與 mm:ss 字串；到 0 停止；卸載時清除計時器；減少動態效果時不啟動
+- [ ] useCountdown：輸入起始秒數，輸出剩餘秒數與 mm:ss 字串（重用 04 的 formatClock）；到 0 停止；卸載時清除計時器；減少動態效果時不啟動
 - [ ] useCountdown 測試（fake timers）：每秒遞減、格式正確、倒數到 0 後停止、卸載後不再遞減、減少動態效果時不倒數
 - [ ] 打字效果以 CSS 動畫實作，減少動態效果時直接顯示答案
 - [ ] 計時器使用 tabular-nums，且不放 aria-live（不被每秒朗讀）

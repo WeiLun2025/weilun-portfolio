@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { Profile } from '~/types/portfolio'
+import type { ExamPreview, Profile } from '~/types/portfolio'
 
 defineProps<{
   id: string
   profile: Profile
+  examPreview: ExamPreview
   /** 「看作品」按鈕跳到的區塊 id */
   worksId: string
   newTabHint: string
@@ -64,6 +65,7 @@ defineProps<{
           </div>
         </dl>
       </div>
+      <HomeExamPreview :preview="examPreview" />
     </div>
   </section>
 </template>

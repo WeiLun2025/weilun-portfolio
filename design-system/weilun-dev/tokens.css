@@ -150,4 +150,15 @@
   --link-hover-fg: #8aeaed;
   --hero-grid-size: 48px;
   --hero-grid-line: 1px;
+  --exam-preview-shadow: 0 0 0 1px rgba(95, 224, 228, 0.08), 0 30px 80px -30px rgba(95, 224, 228, 0.25);
+  --exam-preview-pane-height: 300px;
+  --exam-preview-pane-height-sm: 260px;
+  --exam-preview-dot-size: 9px;
+  --exam-preview-skeleton-height: 7px;
+  --exam-preview-blank-width: 72px;
+  --exam-preview-blank-border: 1.5px;
+  --exam-preview-answer-size: 12px;
+  --exam-preview-option-size: 11px;
+  --exam-preview-progress-cell: 16px;
+  --exam-preview-progress-size: 9px;
 }
