@@ -130,6 +130,9 @@
   --card-featured-border: #2a7f9e;
   --card-link-hover-border: #2b4060;
   --card-radius: 10px;
+  --nav-bg: rgba(7, 16, 28, 0.86);
+  --nav-blur: 10px;
+  --nav-logo-tracking: 0.02em;
   --nav-link-fg: #8ea3bb;
   --nav-link-hover-fg: #e7eef7;
   --nav-link-hover-bg: #0c1828;
@@ -145,4 +148,6 @@
   --chip-selected-bg: rgba(95, 224, 228, 0.14);
   --link-fg: #5fe0e4;
   --link-hover-fg: #8aeaed;
+  --hero-grid-size: 48px;
+  --hero-grid-line: 1px;
 }

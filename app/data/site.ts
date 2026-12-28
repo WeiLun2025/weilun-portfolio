@@ -1,0 +1,23 @@
+import type { NavSection, SiteMeta } from '~/types/portfolio'
+
+/** 頁首的錨點 id；Logo 連結回到這裡 */
+export const heroSectionId = 'top'
+
+/** 主要內容的錨點 id；「跳到主要內容」連結跳到這裡 */
+export const mainContentId = 'main'
+
+/** 依頁面由上到下的順序排列；導覽列與各區塊都從這裡取 id 與標題 */
+export const navSections: readonly NavSection[] = [
+  { id: 'work', navLabel: '作品', title: '精選作品' },
+  { id: 'skills', navLabel: '技術', title: '技術能力' },
+  { id: 'path', navLabel: '經歷', title: '經歷' },
+  { id: 'about', navLabel: '關於我', title: '關於我' },
+  { id: 'contact', navLabel: '聯絡', title: '一起合作' },
+]
+
+export const siteMeta: SiteMeta = {
+  logo: { text: 'WEILUN', accent: '.', suffix: 'DEV' },
+  skipLinkLabel: '跳到主要內容',
+  navAriaLabel: '主要導覽',
+  copyright: '© 2026 翁偉倫',
+}

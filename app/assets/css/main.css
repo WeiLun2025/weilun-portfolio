@@ -1,0 +1,117 @@
+@import "tailwindcss";
+/* 設計系統是唯一的數值來源：tokens.css 由 design-system/weilun-dev/tokens.json 產生 */
+@import "../../../design-system/weilun-dev/tokens.css";
+
+/*
+ * 把設計系統的語意 token 對應成 Tailwind utility（bg-panel、text-muted、font-heading…）。
+ * inline：utility 直接參照 tokens.css 的 CSS 變數，數值只在 tokens.json 維護一份。
+ * reference：Tailwind 不再輸出這些變數，避免產生 --x: var(--x) 的自我參照。
+ * 先清掉 Tailwind 預設的色票、字級與圓角，元件只能用設計系統的值。
+ */
+@theme inline reference {
+  --color-*: initial;
+  --color-background: var(--color-background);
+  --color-panel: var(--color-panel);
+  --color-panel-hover: var(--color-panel-hover);
+  --color-panel-bar: var(--color-panel-bar);
+  --color-skeleton: var(--color-skeleton);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-disabled: var(--color-disabled);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-active: var(--color-accent-active);
+  --color-accent-strong: var(--color-accent-strong);
+  --color-accent-glow: var(--color-accent-glow);
+  --color-on-accent: var(--color-on-accent);
+  --color-live: var(--color-live);
+  --color-transparent: transparent;
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+
+  --text-*: initial;
+  --text-caption: var(--text-caption);
+  --text-meta: var(--text-meta);
+  --text-ui: var(--text-ui);
+  --text-body: var(--text-body);
+  --text-lead: var(--text-lead);
+  --text-h4: var(--text-h4);
+  --text-h3: var(--text-h3);
+  --text-stat: var(--text-stat);
+  --text-h2: var(--text-h2);
+  --text-h1: var(--text-h1);
+
+  --leading-tight: var(--leading-tight);
+  --leading-snug: var(--leading-snug);
+  --leading-body: var(--leading-body);
+
+  --radius-*: initial;
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+
+  --container-page: var(--layout-container);
+  --container-measure: var(--layout-measure);
+}
+
+/*
+ * 斷點不能用 var()（media query 讀不到 CSS 變數），所以在這裡寫數值。
+ * 必須與 tokens.json 的 semantic.breakpoint 一致；sm / md / lg 與 Tailwind 預設相同，只需補 xs。
+ */
+@theme {
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* 導覽列高度再多留一點，錨點跳轉後標題不被遮住 */
+    scroll-padding-top: calc(var(--layout-nav-height) + var(--primitive-space-3));
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: var(--leading-tight);
+  }
+
+  a {
+    color: var(--link-fg);
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: var(--focus-width) solid var(--color-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* 設計系統 §7：狀態變化只過渡顏色、背景與邊框 */
+@utility transition-state {
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--motion-duration);
+  transition-timing-function: var(--motion-easing);
+}
