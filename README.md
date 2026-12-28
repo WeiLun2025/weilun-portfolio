@@ -1,75 +1,29 @@
-# Nuxt Minimal Starter
+# WEILUN.DEV
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+[![CI](https://github.com/WeiLun2025/weilun-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/WeiLun2025/weilun-portfolio/actions/workflows/ci.yml)
 
-## Setup
+翁偉倫的個人作品集網站。
 
-Make sure to install dependencies:
+## 技術棧
+
+Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS v4 · Vitest · 部署於 Vercel（SSG）
+
+## 開發
+
+需要 Node.js 22.21 以上（或 24）。
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev        # 開發伺服器 http://localhost:3000
+npm run lint       # ESLint
+npm run typecheck  # vue-tsc 型別檢查
+npm run test       # Vitest（test/unit、test/nuxt）
+npm run generate   # 產生靜態網站
 ```
 
-## Development Server
+## 專案結構
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- `app/`：頁面、元件、composable、資料（`app/data/*.ts`）
+- `test/unit/`：純邏輯測試；`test/nuxt/`：需要 Nuxt 環境的測試
+- `design-system/`：設計系統與 design tokens
+- `docs/reference/`：設計原型
