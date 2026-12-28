@@ -1,0 +1,37 @@
+/* WEILUN.DEV design tokens
+ * 數值取自 docs/reference/index.html（設計原型），與 tokens.json 保持一致。
+ * 命名採 Tailwind v4 慣例（--color-*、--font-*），之後可直接放進 @theme。
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* === 色彩 === */
+  --color-background: #07101c;   /* 原型 --bg */
+  --color-panel: #0c1828;        /* 原型 --panel：卡片、主控台 */
+  --color-panel-bar: #0a1524;    /* 主控台標題列 */
+  --color-line: #1b2c42;         /* 原型 --line：邊框、分隔線、格線 */
+  --color-skeleton: #1a2a3f;     /* 主控台內文骨架線 */
+  --color-ink: #e7eef7;          /* 原型 --ink：主要文字 */
+  --color-muted: #8ea3bb;        /* 原型 --mute：次要文字 */
+  --color-accent: #5fe0e4;       /* 原型 --sig：唯一強調色 */
+  --color-accent-strong: #2a7f9e;/* 原型 --sig2：強調邊框、已作答題號 */
+  --color-accent-glow: rgba(95, 224, 228, 0.14); /* 原型 --glow：標籤底、選取狀態 */
+  --color-on-accent: #05202a;    /* 強調色按鈕上的文字 */
+  --color-live: #4ade80;         /* 「已上線」狀態點 */
+
+  /* === 字體 === */
+  --font-heading: "Chakra Petch", "Noto Sans TC", sans-serif;
+  --font-body: "Noto Sans TC", system-ui, sans-serif;
+
+  /* === 圓角 === */
+  --radius-sm: 4px;   /* 標籤、技能 chip、角色徽章 */
+  --radius-md: 6px;   /* 按鈕、導覽連結 */
+  --radius-lg: 10px;  /* 卡片、主控台、群組框 */
+
+  /* === 版面 === */
+  --container-max: 1180px;
+  --container-padding: 20px;
+  --section-padding-y: 88px;
+  --nav-height: 60px;
+}
