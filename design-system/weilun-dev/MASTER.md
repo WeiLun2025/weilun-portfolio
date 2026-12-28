@@ -182,7 +182,7 @@ default 字 `accent`；hover 字 `accent-hover` + 底線；focus-visible focus r
 
 ### 群組框（技能、證照）
 
-外框 `line` + `radius-lg` + `overflow: hidden`，內部格子用 `gap: 1px` 透出 `line` 色當分隔線。格子底色 `background`，群組標題 `text-h4`、`accent`。
+外框 `line` + `radius-lg` + `overflow: hidden`，內部格子用 `gap: 1px` 透出 `line` 色當分隔線。群組標題 `text-h4`、`accent`、底色 `background`。內容格子：技能群組用 `background`；證照列用 `panel`，名稱 500、發證單位 `text-meta` `muted`。
 
 ### 說明框（`--callout-*`）
 
@@ -190,7 +190,9 @@ default 字 `accent`；hover 字 `accent-hover` + 底線；focus-visible focus r
 
 ### 時間軸
 
-1px `line` 直線；節點 15px 圓、2px `line` 邊框；目前節點填 `accent` 並加 `0 0 0 5px accent-glow`。日期 Chakra Petch 600、`accent`。
+1px `line` 直線；節點 15px 圓、2px `line` 邊框；目前節點填 `accent` 並加 `0 0 0 5px accent-glow`。日期 Chakra Petch 600、`accent`。數值用 `--timeline-*` token。
+
+- 日期用 `<time datetime="YYYY-MM">`，期間的開始與結束各一個；目前職位的結束寫「現在」，所以「目前」不只靠實心節點表達。
 
 ### 作答介面示意（hero 主視覺）
 

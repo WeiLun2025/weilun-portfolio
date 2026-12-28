@@ -4,10 +4,19 @@
 
 **Blocked by:** 03 頁首自我介紹與隱私檢查
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] experience 與 certifications 資料模組，關於我自述放入 profile；文案與原型一致，皆登記到隱私掃描
-- [ ] 資料完整性測試：恰好一段目前經歷、證照皆有發證單位
-- [ ] 時間軸日期使用 time 元素；目前節點依設計系統標示
-- [ ] 關於我 820px 以下單欄
-- [ ] lint、typecheck、test 通過，跑過 /code-review
+- [x] experience 與 certifications 資料模組，關於我自述放入 profile；文案與原型一致，皆登記到隱私掃描
+- [x] 資料完整性測試：恰好一段目前經歷、證照皆有發證單位
+- [x] 時間軸日期使用 time 元素；目前節點依設計系統標示
+- [x] 關於我 820px 以下單欄（依設計系統 §6 收斂到 md 768px）
+- [x] lint、typecheck、test 通過，跑過 /code-review
+
+## Comments
+
+- 經歷期間存成 time 元素可讀的格式（`{ start: '2025-08', end: 'present' }`），畫面文字由 `formatYearMonth` 轉成「2025/8」；目前職位以 `isCurrentPeriod`（end 為 present）判斷。兩個純函式放在同一個 utils 模組並附測試。
+- 「目前」除了實心節點，日期也寫出「現在」，不只靠顏色或形狀表達；因此沒有另加螢幕閱讀器專用文字（原型沒有這段文案）。
+- 多兩則資料測試：日期格式正確且結束不早於開始、經歷由新到舊。
+- 新增 `--timeline-*` token；設計系統 §7 群組框補充：證照列用 `panel` 底（與原型一致），技能格子用 `background`。
+- 經歷提到的南山產險、富邦人壽是過去的雇主，不是客戶，照原型保留。
+- 未採用的建議：證照與語言列共用一種「標籤 + 值」型別（保留 name / issuer 這組有意義的欄位名稱，由元件轉成列）；關於我的 1.3fr : 1fr 欄寬照原型，仍用 minmax(0, …) 防溢出。

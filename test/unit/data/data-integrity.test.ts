@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
+import { certifications } from '~/data/certifications'
 import { examPreview } from '~/data/exam-preview'
+import { experiences } from '~/data/experience'
 import { profile } from '~/data/profile'
 import { skillGroups } from '~/data/skills'
 import { works } from '~/data/works'
+import { isCurrentPeriod } from '~/utils/experience-period'
 import { dataStrings } from '../../support/data-modules'
+
+/** time 元素可讀的日期：YYYY 或 YYYY-MM */
+const YEAR_MONTH = /^\d{4}(-(0[1-9]|1[0-2]))?$/
 
 describe('資料完整性（所有資料模組）', () => {
   it('沒有空白的文字欄位', () => {
@@ -71,6 +77,35 @@ describe('技術能力', () => {
     expect(new Set(titles).size).toBe(titles.length)
     for (const group of skillGroups) {
       expect(new Set(group.skills).size, group.title).toBe(group.skills.length)
+    }
+  })
+})
+
+describe('經歷', () => {
+  it('恰好一段目前經歷', () => {
+    expect(experiences.filter(item => isCurrentPeriod(item.period))).toHaveLength(1)
+  })
+
+  it('日期是 time 元素可讀的格式（YYYY 或 YYYY-MM），且結束不早於開始', () => {
+    for (const { title, period } of experiences) {
+      expect(period.start, title).toMatch(YEAR_MONTH)
+      if (period.end && period.end !== 'present') {
+        expect(period.end, title).toMatch(YEAR_MONTH)
+        expect(period.end >= period.start, title).toBe(true)
+      }
+    }
+  })
+
+  it('由新到舊排列', () => {
+    const starts = experiences.map(item => item.period.start)
+    expect(starts).toEqual([...starts].sort().reverse())
+  })
+})
+
+describe('證照與語言', () => {
+  it('每張證照都有發證單位', () => {
+    for (const certification of certifications.items) {
+      expect(certification.issuer.trim(), certification.name).not.toBe('')
     }
   })
 })

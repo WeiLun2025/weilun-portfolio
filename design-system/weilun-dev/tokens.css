@@ -152,6 +152,12 @@
   --chip-selected-fg: #5fe0e4;
   --chip-selected-border: #5fe0e4;
   --chip-selected-bg: rgba(95, 224, 228, 0.14);
+  --timeline-line: #1b2c42;
+  --timeline-line-width: 1px;
+  --timeline-node-size: 15px;
+  --timeline-node-border: 2px;
+  --timeline-node-current: #5fe0e4;
+  --timeline-node-current-ring: 0 0 0 5px rgba(95, 224, 228, 0.14);
   --callout-bg: #0c1828;
   --callout-border: #5fe0e4;
   --callout-border-width: 3px;

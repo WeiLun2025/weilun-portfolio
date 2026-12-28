@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import type { NavSection } from '~/types/portfolio'
 import { examPreview } from '~/data/exam-preview'
+import { certifications } from '~/data/certifications'
+import { experienceCopy, experiences } from '~/data/experience'
 import { profile } from '~/data/profile'
 import { skillGroups, skillsCopy } from '~/data/skills'
-import { heroSectionId, mainContentId, navSections, siteMeta, skillsSection, worksSection, worksSectionId } from '~/data/site'
+import { aboutSection, experienceSection, heroSectionId, mainContentId, navSections, siteMeta, skillsSection, worksSection, worksSectionId } from '~/data/site'
 import { works, worksCopy } from '~/data/works'
 
 /** 下面模板裡已經直接寫出來的區塊 */
-const builtSections: readonly NavSection[] = [worksSection, skillsSection]
+const builtSections: readonly NavSection[] = [worksSection, skillsSection, experienceSection, aboutSection]
 const placeholderSections = navSections.filter(section => !builtSections.includes(section))
 </script>
 
@@ -54,6 +56,22 @@ const placeholderSections = navSections.filter(section => !builtSections.include
         <UiCallout
           v-bind="skillsCopy.aiNote"
           class="mt-5"
+        />
+      </UiPageSection>
+      <UiPageSection
+        :section="experienceSection"
+        :lead="experienceCopy.lead"
+      >
+        <HomeExperienceTimeline
+          :experiences="experiences"
+          :present-label="experienceCopy.presentLabel"
+        />
+      </UiPageSection>
+      <UiPageSection :section="aboutSection">
+        <HomeAboutContent
+          :paragraphs="profile.about"
+          :certifications="certifications"
+          class="mt-7"
         />
       </UiPageSection>
       <!-- 還沒實作的區塊先放空的外框，讓導覽連結有地方跳；之後的 ticket 逐一改成上面的寫法 -->

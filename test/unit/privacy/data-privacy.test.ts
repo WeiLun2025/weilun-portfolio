@@ -6,7 +6,7 @@ import { findPrivacyViolations } from '../../support/privacy-rules'
 
 describe('網站資料的隱私規則', () => {
   it('掃描範圍涵蓋 app/data 的每個資料模組', () => {
-    expect(Object.keys(dataModules)).toEqual(expect.arrayContaining(['site', 'profile', 'exam-preview', 'works', 'skills']))
+    expect(Object.keys(dataModules)).toEqual(expect.arrayContaining(['site', 'profile', 'exam-preview', 'works', 'skills', 'experience', 'certifications']))
     const texts = dataStrings.map(entry => entry.text)
     expect(texts).toContain(profile.intro)
     expect(texts).toContain(siteMeta.copyright)

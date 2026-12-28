@@ -13,6 +13,8 @@ export interface Profile {
   /** 職稱徽章，例如「前端工程師 · Vue 3 / Nuxt 4」 */
   role: string
   intro: string
+  /** 關於我區塊的自述，每個元素是一段 */
+  about: string[]
   stats: Stat[]
   ctaLabels: { works: string; github: string }
   links: { github: HttpsUrl }
@@ -90,6 +92,44 @@ export interface SkillsCopy {
   lead: string
   /** 「我怎麼和 AI 一起寫程式」說明框 */
   aiNote: CalloutContent
+}
+
+/** time 元素的 datetime 寫法：YYYY 或 YYYY-MM */
+export type YearMonth = `${number}` | `${number}-${number}`
+
+/** 經歷期間；end 為 'present' 表示目前的職位，沒有 end 表示單一時間點 */
+export interface ExperiencePeriod {
+  start: YearMonth
+  end?: YearMonth | 'present'
+}
+
+/** 時間軸上的一段經歷 */
+export interface Experience {
+  period: ExperiencePeriod
+  title: string
+  description: string
+}
+
+/** 經歷區塊中，不屬於單一經歷的文字 */
+export interface ExperienceCopy {
+  lead: string
+  /** 目前職位的結束時間顯示成這個字，例如「現在」；也讓「目前」不只靠實心節點表達 */
+  presentLabel: string
+}
+
+/** 一張證照 */
+export interface Certification {
+  name: string
+  /** 發證單位 */
+  issuer: string
+}
+
+/** 關於我區塊右側的證照與語言清單 */
+export interface Certifications {
+  title: string
+  items: Certification[]
+  /** 最後一列：語言能力 */
+  languages: { label: string; value: string }
 }
 
 interface ExamPreviewQuestionBase {
