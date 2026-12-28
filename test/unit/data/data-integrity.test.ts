@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { examPreview } from '~/data/exam-preview'
 import { profile } from '~/data/profile'
+import { skillGroups } from '~/data/skills'
 import { works } from '~/data/works'
 import { dataStrings } from '../../support/data-modules'
 
@@ -54,6 +55,23 @@ describe('作品', () => {
   it('作品名稱不重複', () => {
     const titles = works.map(work => work.title)
     expect(new Set(titles).size).toBe(titles.length)
+  })
+})
+
+describe('技術能力', () => {
+  it('每個群組都有名稱，且至少列出一個技能', () => {
+    for (const group of skillGroups) {
+      expect(group.title.trim(), '群組名稱').not.toBe('')
+      expect(group.skills.length, group.title).toBeGreaterThan(0)
+    }
+  })
+
+  it('群組名稱不重複，同一群組內的技能也不重複', () => {
+    const titles = skillGroups.map(group => group.title)
+    expect(new Set(titles).size).toBe(titles.length)
+    for (const group of skillGroups) {
+      expect(new Set(group.skills).size, group.title).toBe(group.skills.length)
+    }
   })
 })
 

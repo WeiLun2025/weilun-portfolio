@@ -72,6 +72,26 @@ export interface WorksCopy {
   liveLinkLabel: string
 }
 
+/** 一個技能群組，例如「前端開發」與其下的技能 */
+export interface SkillGroup {
+  title: string
+  skills: string[]
+}
+
+/** 說明框的內容（UiCallout） */
+export interface CalloutContent {
+  title: string
+  body: string
+}
+
+/** 技術能力區塊中，不屬於單一群組的文字 */
+export interface SkillsCopy {
+  /** 區塊標題下的說明 */
+  lead: string
+  /** 「我怎麼和 AI 一起寫程式」說明框 */
+  aiNote: CalloutContent
+}
+
 interface ExamPreviewQuestionBase {
   number: number
   /** 已作答時的答案；沒有就是未作答 */

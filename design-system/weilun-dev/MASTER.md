@@ -182,7 +182,11 @@ default 字 `accent`；hover 字 `accent-hover` + 底線；focus-visible focus r
 
 ### 群組框（技能、證照）
 
-外框 `line` + `radius-lg` + `overflow: hidden`，內部格子用 `gap: 1px` 透出 `line` 色當分隔線。
+外框 `line` + `radius-lg` + `overflow: hidden`，內部格子用 `gap: 1px` 透出 `line` 色當分隔線。格子底色 `background`，群組標題 `text-h4`、`accent`。
+
+### 說明框（`--callout-*`）
+
+底 `panel`、左側 3px `accent` 邊線（`--callout-border-width`）、右側兩角 `radius-lg`。標題 `text-h4`、內文 `muted`。用於技術能力的「我怎麼和 AI 一起寫程式」。
 
 ### 時間軸
 

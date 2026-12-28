@@ -152,6 +152,9 @@
   --chip-selected-fg: #5fe0e4;
   --chip-selected-border: #5fe0e4;
   --chip-selected-bg: rgba(95, 224, 228, 0.14);
+  --callout-bg: #0c1828;
+  --callout-border: #5fe0e4;
+  --callout-border-width: 3px;
   --link-fg: #5fe0e4;
   --link-hover-fg: #8aeaed;
   --hero-grid-size: 48px;

@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import type { NavSection } from '~/types/portfolio'
 import { examPreview } from '~/data/exam-preview'
 import { profile } from '~/data/profile'
-import { heroSectionId, mainContentId, navSections, siteMeta, worksSection, worksSectionId } from '~/data/site'
+import { skillGroups, skillsCopy } from '~/data/skills'
+import { heroSectionId, mainContentId, navSections, siteMeta, skillsSection, worksSection, worksSectionId } from '~/data/site'
 import { works, worksCopy } from '~/data/works'
 
-const placeholderSections = navSections.filter(section => section !== worksSection)
+/** 下面模板裡已經直接寫出來的區塊 */
+const builtSections: readonly NavSection[] = [worksSection, skillsSection]
+const placeholderSections = navSections.filter(section => !builtSections.includes(section))
 </script>
 
 <template>
@@ -40,6 +44,16 @@ const placeholderSections = navSections.filter(section => section !== worksSecti
           :works="works"
           :copy="worksCopy"
           :new-tab-hint="siteMeta.newTabHint"
+        />
+      </UiPageSection>
+      <UiPageSection
+        :section="skillsSection"
+        :lead="skillsCopy.lead"
+      >
+        <HomeSkillGroups :groups="skillGroups" />
+        <UiCallout
+          v-bind="skillsCopy.aiNote"
+          class="mt-5"
         />
       </UiPageSection>
       <!-- 還沒實作的區塊先放空的外框，讓導覽連結有地方跳；之後的 ticket 逐一改成上面的寫法 -->

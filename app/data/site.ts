@@ -10,11 +10,12 @@ export const mainContentId = 'main'
 export const worksSectionId = 'work'
 
 export const worksSection: NavSection = { id: worksSectionId, navLabel: '作品', title: '精選作品' }
+export const skillsSection: NavSection = { id: 'skills', navLabel: '技術', title: '技術能力' }
 
 /** 依頁面由上到下的順序排列；導覽列與各區塊都從這裡取 id 與標題 */
 export const navSections: readonly NavSection[] = [
   worksSection,
-  { id: 'skills', navLabel: '技術', title: '技術能力' },
+  skillsSection,
   { id: 'path', navLabel: '經歷', title: '經歷' },
   { id: 'about', navLabel: '關於我', title: '關於我' },
   { id: 'contact', navLabel: '聯絡', title: '一起合作' },
