@@ -13,8 +13,8 @@
 
 ## 參考檔案
 
-- `docs/reference/index.html`：已確認的設計原型與全部文案，是內容和視覺的唯一依據
-- `design-system/`：ui-ux-pro-max 產出的設計系統；若和原型衝突，以原型的色彩與字體為準
+- `docs/reference/index.html`：設計原型與全部文案。視覺只是參考，不必逐一照抄；色彩、字體與主色沿用原型
+- `design-system/weilun-dev/`：ui-ux-pro-max 產出的設計系統（`MASTER.md` + `tokens.json` → `tokens.css`），間距、字級、斷點、元件狀態以這裡為準
 
 ## 內容規則
 
@@ -55,3 +55,17 @@
 
 - GitHub Actions：push 與 pull request 時跑 lint、typecheck、test
 - README 掛上 CI 狀態徽章
+
+## Agent skills
+
+### Issue tracker
+
+Tickets and specs live as local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
