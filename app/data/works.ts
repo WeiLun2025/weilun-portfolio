@@ -1,7 +1,7 @@
 import type { Work, WorksCopy } from '~/types/portfolio'
 
 export const worksCopy: WorksCopy = {
-  lead: '前三個是在台灣知識庫的工作專案，Heli Coffee 是我幫朋友的咖啡店做的網站，已經上線。',
+  lead: '前三個是在台灣知識庫的工作專案，Heli Coffee 是我幫朋友的咖啡店做的網站，蘆北開發模擬器是我為家鄉做的公共議題地圖，兩個都已上線。',
   liveStatus: '已上線',
   liveLinkLabel: '前往網站',
 }
@@ -61,6 +61,21 @@ export const works: Work[] = [
       { title: '依店家規模設計流程', detail: '訂單量不大，所以不串金流。送出後由 GAS 把訂單寄到店家信箱，店家再電話確認，省下營運成本。' },
       { title: '常溫與冷藏分開下單', detail: '兩種商品的寄送方式不同，購物車會自動拆成兩張訂單，並在前端提醒和驗證。' },
       { title: '解決圖片載入問題', detail: 'Google Drive 圖片常載入失敗，我從執行紀錄找出是 Rate Limit，把圖片遷移到 Cloudinary 後就穩定了。' },
+    ],
+  },
+  {
+    tier: 'standard',
+    title: '蘆北開發模擬器',
+    category: '個人專案',
+    period: '2026/11 – 2026/12',
+    role: '獨立開發',
+    summary: '為家鄉蘆洲的都市計畫爭議做的互動地圖。把公開的會議紀錄、簡報和新聞整理成兩種情境，讓居民比較果菜市場「遷入」和「不遷入」對日常生活的影響。',
+    tags: ['JavaScript', 'Leaflet', 'OpenStreetMap', 'Node.js Test Runner', 'Vercel'],
+    liveUrl: 'https://luzhou-map.vercel.app/',
+    highlights: [
+      { title: '事實與推演分開', detail: '每個地點分成「居民推演」、「已查證事實」（附來源連結）和「尚未確定」。新增事實前必須先登記來源，並用自動測試檢查資料有沒有缺漏。' },
+      { title: '雙情境即時切換', detail: '切換情境 A、B 時，地圖彈窗留在原地只換內容，底部儀表板同步更新車流、用地、醫院時程等指標。' },
+      { title: '手機與無障礙', detail: '用 dvh 處理手機網址列收合時的高度變化，並量測導覽列和儀表板高度，讓彈窗不被遮住；支援鍵盤操作和減少動態效果，情境用橘、藍區分，不用紅綠暗示好壞。' },
     ],
   },
   {

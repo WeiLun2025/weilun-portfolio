@@ -22,7 +22,8 @@
 - 作品、技能、經歷等資料放在 `app/data/*.ts`（有型別定義），元件只負責呈現
 - 不可出現：手機、市話、地址、年齡、期望薪資
 - 不可寫出客戶名稱，模擬考平台寫成「為美語補習班打造的雅思模擬考系統」
-- 對外連結：GitHub https://github.com/WeiLun2025 、Heli Coffee https://heli-coffee.vercel.app/
+- 對外連結：GitHub https://github.com/WeiLun2025 、Heli Coffee https://heli-coffee.vercel.app/ 、蘆北開發模擬器 https://luzhou-map.vercel.app/
+- 原型之後新增的作品（蘆北開發模擬器），文案以該專案的 README 為準，經我確認後寫入
 - 公開 Email：owen051202@gmail.com（原型中的舊 Email 含手機號碼，不可使用）
 - 介面文字使用繁體中文（台灣用語）
 

@@ -28,8 +28,8 @@ export interface Profile {
   }
 }
 
-/** 作品類型，文字與原型的 meta 一致 */
-export type WorkCategory = '工作專案' | '接案作品' | '個人練習' | '產業新尖兵課程'
+/** 作品類型，文字與原型的 meta 一致；「個人專案」是原型之後新增的作品所用 */
+export type WorkCategory = '工作專案' | '接案作品' | '個人專案' | '個人練習' | '產業新尖兵課程'
 
 /** 作品的一個重點：粗體標題 + 說明 */
 export interface WorkHighlight {
